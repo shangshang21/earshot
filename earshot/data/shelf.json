@@ -1,0 +1,1506 @@
+[
+ {
+  "id": "piano",
+  "zh": "三角钢琴",
+  "en": "Grand piano",
+  "family": "keys",
+  "repo": "sfzinstruments/SalamanderGrandPiano",
+  "ref": "",
+  "license": "CC-BY-3.0",
+  "credit": "Alexander Holm — Salamander Grand Piano V3",
+  "sfz": "Salamander Grand Piano V3.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "什么都行；慢的、近的、说心里话的时候最好",
+  "scene_en": "anything; best when slow, close and private",
+  "note": "一台 Yamaha C5，十六层力度，每隔小三度录一个键。左手一重就把旋律埋了：伴奏的力度压到旋律的六成。慢的段落踩踏板，换和弦时抬一下马上再踩。",
+  "note_en": "Yamaha C5, 16 velocity layers, sampled every minor third. A loud left hand buries the tune: keep accompaniment near 60% of melody velocity. Re-take the pedal at every chord change.",
+  "cc": {
+   "64": "sustain pedal"
+  }
+ },
+ {
+  "id": "upright-piano",
+  "zh": "立式钢琴",
+  "en": "Upright piano",
+  "family": "keys",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Chordophones/Zithers/Upright Piano, Knight.sfz",
+  "folders": [
+   "Chordophones/Zithers/Upright Piano, Knight"
+  ],
+  "scene": "老房子、琴房、有点走音的回忆",
+  "scene_en": "old house, practice room, slightly worn memory",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "rhodes",
+  "zh": "电钢琴",
+  "en": "Rhodes electric piano",
+  "family": "keys",
+  "repo": "sfzinstruments/jlearman.jRhodes3d",
+  "ref": "",
+  "license": "CC-BY-4.0",
+  "credit": "Jeff Learman — jRhodes3d",
+  "sfz": "jRhodes3d-st.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "夜里的城市、雨、下班以后",
+  "scene_en": "city at night, rain, after work",
+  "note": "1977 年的 Fender Rhodes Mark I。干声太老实，左右声道以每秒 4.6 次来回晃两成，味道就对了。九和弦、十三和弦里省掉根音，交给贝斯。",
+  "note_en": "1977 Rhodes Mark I. Dry it sounds plain: pan it left-right about 20% at 4.6 Hz. Leave chord roots to the bass.",
+  "cc": {
+   "64": "sustain pedal"
+  }
+ },
+ {
+  "id": "harpsichord",
+  "zh": "羽管键琴",
+  "en": "Harpsichord",
+  "family": "keys",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Chordophones/Zithers/Harpsichord, English - Normal.sfz",
+  "folders": [
+   "Chordophones/Zithers/Harpsichord, English"
+  ],
+  "scene": "宫廷、谜题、一本正经的滑稽",
+  "scene_en": "courts, puzzles, deadpan comedy",
+  "note": "真琴就不分轻重，靠音的疏密和装饰音来做强弱。",
+  "note_en": "No dynamics on the real thing either. Shape phrases with density and ornaments."
+ },
+ {
+  "id": "organ",
+  "zh": "管风琴",
+  "en": "Pipe organ",
+  "family": "keys",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Edge-blown Aerophones/Pipe Organ - Quiet.sfz",
+  "folders": [
+   "Aerophones/Edge-blown Aerophones/Pipe Organ"
+  ],
+  "scene": "高处、空旷、比人大的东西",
+  "scene_en": "height, emptiness, things larger than people",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "vibraphone",
+  "zh": "颤音琴",
+  "en": "Vibraphone",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Vibraphone - Soft Mallets.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Vibraphone"
+  ],
+  "scene": "凌晨、霓虹、水面",
+  "scene_en": "small hours, neon, water",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "marimba",
+  "zh": "马林巴",
+  "en": "Marimba",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Marimba.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Marimba"
+  ],
+  "scene": "赶路、小动物、好奇",
+  "scene_en": "errands, small animals, curiosity",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "xylophone",
+  "zh": "木琴",
+  "en": "Xylophone",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Xylophone - Medium Mallets.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Xylophone"
+  ],
+  "scene": "骨头、玩具、摔跤",
+  "scene_en": "bones, toys, pratfalls",
+  "note": "标的音比响的低八度，已换算。",
+  "note_en": "Mapped an octave below what sounds; corrected here.",
+  "shift": -12
+ },
+ {
+  "id": "glockenspiel",
+  "zh": "钟琴",
+  "en": "Glockenspiel",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Glockenspiel.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Glockenspiel"
+  ],
+  "scene": "星星、雪、开盒子的一下",
+  "scene_en": "stars, snow, the moment a box opens",
+  "note": "标的音比响的低八度，已换算。声音很尖，放远一点，每次只给几个音。",
+  "note_en": "Mapped an octave below what sounds; corrected here. Piercing: set it back and use few notes.",
+  "shift": -12
+ },
+ {
+  "id": "tubular-bells",
+  "zh": "管钟",
+  "en": "Tubular bells",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Tubular Bells 1.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Tubular Bells 1"
+  ],
+  "scene": "钟楼、整点、命运",
+  "scene_en": "clock towers, the hour, fate",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "hand-chimes",
+  "zh": "手摇钟",
+  "en": "Hand chimes",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Hand Chimes.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Hand Chimes"
+  ],
+  "scene": "清晨、祝福、干净的东西",
+  "scene_en": "early morning, blessings, clean things",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "kalimba",
+  "zh": "卡林巴",
+  "en": "Kalimba",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Plucked Idiophones/Kalimba, Kenya.sfz",
+  "folders": [
+   "Idiophones/Plucked Idiophones/Kalimba, Kenya"
+  ],
+  "scene": "阳台、午后、一个人发呆",
+  "scene_en": "balcony, afternoon, daydreaming",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "mbira",
+  "zh": "姆比拉琴",
+  "en": "Mbira",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B.sfz",
+  "folders": [
+   "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B"
+  ],
+  "scene": "循环、走不完的路、祖先",
+  "scene_en": "loops, endless roads, ancestors",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "balafon",
+  "zh": "巴拉风",
+  "en": "Balafon",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Balafon - Traditional Mallet.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Balafon"
+  ],
+  "scene": "集市、热、尘土",
+  "scene_en": "markets, heat, dust",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "wine-glasses",
+  "zh": "酒杯琴",
+  "en": "Wine glasses",
+  "family": "mallets",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Friction Idiophones/Wine Glasses - Slow.sfz",
+  "folders": [
+   "Idiophones/Friction Idiophones/Wine Glasses"
+  ],
+  "scene": "失重、梦、冰面",
+  "scene_en": "weightlessness, dreams, ice",
+  "note": "起音约十分之一秒，弹不快。",
+  "note_en": " Takes about a tenth of a second to speak. Not for fast notes."
+ },
+ {
+  "id": "guitar",
+  "zh": "电吉他（干净音色）",
+  "en": "Clean guitar",
+  "family": "plucked",
+  "repo": "sfzinstruments/karoryfer.emilyguitar",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "Karoryfer Samples — Emilyguitar",
+  "sfz": "emily_clean.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "公路、傍晚、老朋友",
+  "scene_en": "open road, dusk, old friends",
+  "note": "",
+  "note_en": "",
+  "bend": 1200
+ },
+ {
+  "id": "banjo",
+  "zh": "班卓琴（闷音）",
+  "en": "Banjo (muted)",
+  "family": "plucked",
+  "repo": "sfzinstruments/ganjo",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "itsclipping — ganjo",
+  "sfz": "ganjo.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "叠在别的弦上，借它蒙皮的那一下脆劲",
+  "scene_en": "layer it under another string for the snap of the skin",
+  "note": "录的是闷着弦弹的，0.2 秒就没声了，唱不了旋律。拿来当拨片声、当节奏都好。",
+  "note_en": "Recorded damped: gone in 0.2 s, so it cannot carry a tune. Great as a pick-attack layer or rhythm."
+ },
+ {
+  "id": "concert-harp",
+  "zh": "竖琴",
+  "en": "Concert harp",
+  "family": "plucked",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Chordophones/Composite Chordophones/Concert Harp.sfz",
+  "folders": [
+   "Chordophones/Composite Chordophones/Concert Harp"
+  ],
+  "scene": "水、转场、往事",
+  "scene_en": "water, transitions, the past",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "folk-harp",
+  "zh": "民间竖琴",
+  "en": "Folk harp",
+  "family": "plucked",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Chordophones/Composite Chordophones/Folk Harp.sfz",
+  "folders": [
+   "Chordophones/Composite Chordophones/Folk Harp"
+  ],
+  "scene": "炉火、故事开头",
+  "scene_en": "fireside, once upon a time",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "strumstick",
+  "zh": "三弦扫弦琴",
+  "en": "Strumstick",
+  "family": "plucked",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Chordophones/Composite Chordophones/Strumstick.sfz",
+  "folders": [
+   "Chordophones/Composite Chordophones/Strumstick"
+  ],
+  "scene": "乡下、散步、轻松",
+  "scene_en": "countryside, strolling",
+  "note": "碰哪根弦都带出 G4 和 C5 的共鸣，写 C 大调最顺，别的调会糊。",
+  "note_en": " Every string wakes the G4 and C5 resonance: lovely in C major, muddy elsewhere."
+ },
+ {
+  "id": "dan-tranh",
+  "zh": "筝（越南十六弦）",
+  "en": "Đàn tranh (zither)",
+  "family": "plucked",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Chordophones/Zithers/Dan Tranh - Normal.sfz",
+  "folders": [
+   "Chordophones/Zithers/Dan Tranh"
+  ],
+  "scene": "江南、浮世绘、风吹过水面",
+  "scene_en": "ink paintings, wind over water",
+  "note": "原录音每个键的音准差得很远：C# 高 51 音分，B 低 27 音分。目录里带了一张逐键校音表，用本库的安装器装会自动套上。",
+  "note_en": "Raw samples are badly out of tune (C# +51 cents, B −27). The installer applies the per-key correction measured here.",
+  "tune": {
+   "B1": 4,
+   "C#2": 30,
+   "D#2": 28,
+   "F#2": 28,
+   "G#2": 10,
+   "B2": 22,
+   "C#3": 51,
+   "D#3": 2,
+   "F#3": -11,
+   "G#3": -8,
+   "B3": -27,
+   "C#4": -10,
+   "D#4": -4,
+   "F#4": -14,
+   "G#4": -7,
+   "B4": -21
+  }
+ },
+ {
+  "id": "lyre",
+  "zh": "里拉琴",
+  "en": "Lyre",
+  "family": "plucked",
+  "repo": "sfzinstruments/cithara-barbarica",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "Karoryfer Samples — Cithara Barbarica",
+  "sfz": "Programs/02-cithara_barbarica_finger.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "神话、羊皮纸、篝火",
+  "scene_en": "myths, parchment, campfire",
+  "note": "标的音比响的低八度，已换算。",
+  "note_en": "Mapped an octave below what sounds; corrected here.",
+  "shift": -12
+ },
+ {
+  "id": "psaltery",
+  "zh": "萨泰里琴",
+  "en": "Psaltery",
+  "family": "plucked",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Chordophones/Zithers/Psaltery, Bowed and Plucked - Pluck.sfz",
+  "folders": [
+   "Chordophones/Zithers/Harpsichord, Italian/Psaltery, Bowed and Plucked"
+  ],
+  "scene": "修道院、雪、独白",
+  "scene_en": "cloisters, snow, monologue",
+  "note": "原仓库里，它的录音被放进了意大利羽管键琴的文件夹，直接用会一声不响。用这里的安装器装就好。",
+  "note_en": "Upstream, its samples sit inside the Italian harpsichord folder, so the stock mapping is silent. The installer here repairs the paths.",
+  "moved": [
+   "Psaltery, Bowed and Plucked/",
+   "Harpsichord, Italian/Psaltery, Bowed and Plucked/"
+  ]
+ },
+ {
+  "id": "upright-bass",
+  "zh": "低音提琴（拨）",
+  "en": "Upright bass, plucked",
+  "family": "plucked",
+  "repo": "sfzinstruments/karoryfer.sneakybass",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "Karoryfer Samples — Sneakybass",
+  "sfz": "Programs/02-sneakybass_pluck.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "爵士的脚步、夜路、心跳",
+  "scene_en": "jazz walking, night streets, heartbeat",
+  "note": "按提琴的记谱法标音，比实际高八度：想听到 E1（28）要发 40。最低那几个键在耳机里很轰，切掉一些 95 赫兹以下。按人耳算，它该比旋律低 12 分贝左右。",
+  "note_en": "Mapped in bass notation, an octave high: send 40 to hear E1 (28). Shelve down below 95 Hz and sit it about 12 dB (A-weighted) under the tune.",
+  "shift": 12,
+  "bend": 1200
+ },
+ {
+  "id": "violin",
+  "zh": "小提琴独奏",
+  "en": "Solo violin",
+  "family": "bowed",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "SViolinVib.sfz",
+  "folders": [
+   "Strings/Solo Violin"
+  ],
+  "scene": "一个人站在台上",
+  "scene_en": "one person on a stage",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "violin-pizz",
+  "zh": "小提琴拨奏",
+  "en": "Solo violin, pizzicato",
+  "family": "bowed",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "SViolinPizz.sfz",
+  "folders": [
+   "Strings/Solo Violin"
+  ],
+  "scene": "踮脚走路、小算盘",
+  "scene_en": "tiptoeing, small schemes",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "violins",
+  "zh": "小提琴群",
+  "en": "Violin section",
+  "family": "bowed",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "ViolinEnsSusVib.sfz",
+  "folders": [
+   "Strings/Violin Section"
+  ],
+  "scene": "天亮、重逢",
+  "scene_en": "daybreak, reunion",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "violas",
+  "zh": "中提琴群",
+  "en": "Viola section",
+  "family": "bowed",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "ViolaEnsSusVib.sfz",
+  "folders": [
+   "Strings/Viola Section"
+  ],
+  "scene": "垫在中间的那层暖",
+  "scene_en": "the warm layer in the middle",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "cellos",
+  "zh": "大提琴群",
+  "en": "Cello section",
+  "family": "bowed",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "CelloEnsSusVib.sfz",
+  "folders": [
+   "Strings/Cello Section"
+  ],
+  "scene": "土地、告别",
+  "scene_en": "earth, farewell",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "cello",
+  "zh": "大提琴独奏",
+  "en": "Solo cello",
+  "family": "bowed",
+  "repo": "sfzinstruments/karoryfer-bigcat.cello",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "Karoryfer Samples & bigcat Instruments",
+  "sfz": "Programs/01- Bowed (velocity layer).sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "最像人说话的那件",
+  "scene_en": "closest to a speaking voice",
+  "note": "标的音比响的低八度，已换算。目录里只留 C2 到 C6，再高的键是把低音硬拉上去的。默认没有颤音，推 CC111 才有。D4 和 C#4 的泛音比本音响，主旋律绕开它们。",
+  "note_en": "Mapped an octave below what sounds; corrected here. Kept to C2–C6; higher keys are stretched samples. No vibrato by default; raise CC111. The overtones of D4 and C#4 are louder than the notes themselves.",
+  "shift": -12,
+  "clamp": [
+   36,
+   84
+  ],
+  "bend": 1200
+ },
+ {
+  "id": "contrabass",
+  "zh": "低音提琴（拉）",
+  "en": "Bowed double bass",
+  "family": "bowed",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "ContrabassSusVB.sfz",
+  "folders": [
+   "Strings/Solo Contrabass"
+  ],
+  "scene": "门缝、海底、有东西跟着",
+  "scene_en": "door cracks, sea floor, being followed",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "erhu",
+  "zh": "二胡",
+  "en": "Erhu",
+  "family": "bowed",
+  "repo": "sfzinstruments/aliexpress-erhu",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "aliexpress-erhu contributors",
+  "sfz": "Programs/02-erhu_long.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "水乡、庙会、说不出口的事",
+  "scene_en": "river towns, temple fairs, things unsaid",
+  "note": "实际比标的高八度：想听到 A4（69）要发 57。不认力度，轻重全靠 CC1；颤音深度是 CC21。日本题材别用它，那是另一件乐器的活。长弓要两三百毫秒才拉稳，快一点的旋律换顿弓（Programs/04-erhu_marcato.sfz），很短的音用短弓（03-erhu_short）。前一个音要提前十毫秒松开，叠着按会触发慢起音。",
+  "note_en": "Sounds an octave above its key: send 57 to hear A4. Ignores velocity; use CC1 for dynamics, CC21 for vibrato depth. The long bow takes 200 to 300 ms to settle. For faster tunes use Programs/04-erhu_marcato.sfz, for very short notes 03-erhu_short. Release each note 10 ms early: overlaps trigger the slow attack.",
+  "shift": -12,
+  "cc": {
+   "1": "dynamics",
+   "21": "vibrato depth"
+  },
+  "flat_velocity": true,
+  "bend": 1200
+ },
+ {
+  "id": "flute",
+  "zh": "长笛",
+  "en": "Flute",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "FluteSusVib.sfz",
+  "folders": [
+   "Woodwinds/Flute"
+  ],
+  "scene": "早晨、鸟、轻",
+  "scene_en": "morning, birds, lightness",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "piccolo",
+  "zh": "短笛",
+  "en": "Piccolo",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "PiccoloSus.sfz",
+  "folders": [
+   "Woodwinds/Piccolo"
+  ],
+  "scene": "队伍最前面",
+  "scene_en": "the head of a parade",
+  "note": "标的音比响的低八度，已换算。",
+  "note_en": "Mapped an octave below what sounds; corrected here.",
+  "shift": -12
+ },
+ {
+  "id": "oboe",
+  "zh": "双簧管",
+  "en": "Oboe",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "OboeSusVib.sfz",
+  "folders": [
+   "Woodwinds/Oboe"
+  ],
+  "scene": "乡愁、黄昏的田",
+  "scene_en": "homesickness, fields at dusk",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "clarinet",
+  "zh": "单簧管",
+  "en": "Clarinet",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "ClarinetSus.sfz",
+  "folders": [
+   "Woodwinds/Clarinet"
+  ],
+  "scene": "老城、俏皮、猫",
+  "scene_en": "old towns, wit, cats",
+  "note": "A#4 附近那组录音，泛音比本音响，听着像高八度。长音起得慢，要提前按。",
+  "note_en": " Samples around A#4 have an overtone louder than the note, so it can read an octave high. Long notes speak late; start early."
+ },
+ {
+  "id": "bassoon",
+  "zh": "大管",
+  "en": "Bassoon",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "BassoonVib.sfz",
+  "folders": [
+   "Woodwinds/Bassoon"
+  ],
+  "scene": "胖乎乎的角色、慢半拍的笑话",
+  "scene_en": "round characters, late jokes",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "recorder-soprano",
+  "zh": "高音竖笛",
+  "en": "Soprano recorder",
+  "family": "winds",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder - Sustain.sfz",
+  "folders": [
+   "Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder"
+  ],
+  "scene": "小学、村口",
+  "scene_en": "school days, village green",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "recorder-alto",
+  "zh": "中音竖笛",
+  "en": "Alto recorder",
+  "family": "winds",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder - SusVib.sfz",
+  "folders": [
+   "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder"
+  ],
+  "scene": "森林、信",
+  "scene_en": "forests, letters",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "recorder-tenor",
+  "zh": "次中音竖笛",
+  "en": "Tenor recorder",
+  "family": "winds",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder - Sustain.sfz",
+  "folders": [
+   "Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder"
+  ],
+  "scene": "湖、薄雾",
+  "scene_en": "lakes, thin mist",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "recorder-bass",
+  "zh": "低音竖笛",
+  "en": "Bass recorder",
+  "family": "winds",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Edge-blown Aerophones/Baroque Bass Recorder - Sustain.sfz",
+  "folders": [
+   "Aerophones/Edge-blown Aerophones/Baroque Bass Recorder"
+  ],
+  "scene": "没有箫的时候，它最接近",
+  "scene_en": "the closest stand-in for a xiao or shakuhachi",
+  "note": "自己用弯音加起音的上滑和晚来的颤音，气声就出来了。",
+  "note_en": "Add your own scoop and late vibrato with pitch bend and it breathes like a shakuhachi."
+ },
+ {
+  "id": "ocarina",
+  "zh": "陶笛",
+  "en": "Ocarina",
+  "family": "winds",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Edge-blown Aerophones/Ocarina, Typical - SusVib.sfz",
+  "folders": [
+   "Aerophones/Edge-blown Aerophones/Ocarina, Typical"
+  ],
+  "scene": "冒险、山谷",
+  "scene_en": "adventure, valleys",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "harmonica",
+  "zh": "口琴",
+  "en": "Harmonica",
+  "family": "winds",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Free Aerophones/Harmonica-Hohner-Super64 - Normal.sfz",
+  "folders": [
+   "Aerophones/Free Aerophones/Harmonica-Hohner-Super64"
+  ],
+  "scene": "货车、火车、想家",
+  "scene_en": "trucks, trains, homesickness",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "sax-soprano",
+  "zh": "高音萨克斯",
+  "en": "Soprano sax",
+  "family": "winds",
+  "repo": "sfzinstruments/MTG.SoloSax",
+  "ref": "",
+  "license": "CC-BY-4.0",
+  "credit": "MTG (UPF) / kinwie — MTG Solo Saxophones",
+  "sfz": "MTG Solo Saxophones/MTG Soprano Sax.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "楼顶、晚风",
+  "scene_en": "rooftops, evening wind",
+  "note": "",
+  "note_en": "",
+  "cc": {
+   "1": "vibrato",
+   "11": "expression",
+   "64": "legato"
+  }
+ },
+ {
+  "id": "sax-alto",
+  "zh": "中音萨克斯",
+  "en": "Alto sax",
+  "family": "winds",
+  "repo": "sfzinstruments/MTG.SoloSax",
+  "ref": "",
+  "license": "CC-BY-4.0",
+  "credit": "MTG (UPF) / kinwie — MTG Solo Saxophones",
+  "sfz": "MTG Solo Saxophones/MTG Alto Sax.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "霓虹、赶路、一个人的晚上",
+  "scene_en": "neon, hurrying, nights alone",
+  "note": "相邻两个键的录音能差 6 分贝，直接弹会一惊一乍，要逐个音把音量推平（本库的 ride）。一句的头一个音从下面滑上来，长音过 0.3 秒再起颤音，就像人吹的了。CC64 在这里是连奏，不是踏板。",
+  "note_en": "Neighbouring keys differ by up to 6 dB: ride the fader per note. Scoop into phrase starts, delay vibrato by 0.3 s. CC64 is legato here, not a pedal.",
+  "cc": {
+   "1": "vibrato",
+   "11": "expression",
+   "64": "legato"
+  }
+ },
+ {
+  "id": "sax-tenor",
+  "zh": "次中音萨克斯",
+  "en": "Tenor sax",
+  "family": "winds",
+  "repo": "sfzinstruments/MTG.SoloSax",
+  "ref": "",
+  "license": "CC-BY-4.0",
+  "credit": "MTG (UPF) / kinwie — MTG Solo Saxophones",
+  "sfz": "MTG Solo Saxophones/MTG Tenor Sax.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "酒馆打烊、烟、深蓝",
+  "scene_en": "closing time, smoke, deep blue",
+  "note": "",
+  "note_en": "",
+  "cc": {
+   "1": "vibrato",
+   "11": "expression",
+   "64": "legato"
+  }
+ },
+ {
+  "id": "sax-bari",
+  "zh": "上低音萨克斯",
+  "en": "Baritone sax",
+  "family": "winds",
+  "repo": "sfzinstruments/MTG.SoloSax",
+  "ref": "",
+  "license": "CC-BY-4.0",
+  "credit": "MTG (UPF) / kinwie — MTG Solo Saxophones",
+  "sfz": "MTG Solo Saxophones/MTG Baritone Sax.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "大个子、街角、放克",
+  "scene_en": "big characters, street corners, funk",
+  "note": "",
+  "note_en": "",
+  "cc": {
+   "1": "vibrato",
+   "11": "expression",
+   "64": "legato"
+  }
+ },
+ {
+  "id": "trumpet",
+  "zh": "小号",
+  "en": "Trumpet",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "TrumpetSusVib.sfz",
+  "folders": [
+   "Brass/Trumpet"
+  ],
+  "scene": "宣布、日出",
+  "scene_en": "announcements, sunrise",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "trumpet-muted",
+  "zh": "加弱音器的小号",
+  "en": "Muted trumpet",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "TrumpetHarmonMuteSus.sfz",
+  "folders": [
+   "Brass/Trumpet"
+  ],
+  "scene": "深夜电台、独自开车",
+  "scene_en": "late radio, driving alone",
+  "note": "高次泛音很冲，削掉 4 千赫以上就不刺了。",
+  "note_en": " Very bright overtones. Roll off above 4 kHz."
+ },
+ {
+  "id": "horn",
+  "zh": "圆号",
+  "en": "French horn",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "FHornSus.sfz",
+  "folders": [
+   "Brass/F Horn"
+  ],
+  "scene": "远山、号角在很远的地方",
+  "scene_en": "far mountains",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "trombone",
+  "zh": "长号",
+  "en": "Trombone",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "TromboneVib.sfz",
+  "folders": [
+   "Brass/Tenor Trombone"
+  ],
+  "scene": "宽厚、出洋相",
+  "scene_en": "breadth, blunders",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "tuba",
+  "zh": "大号",
+  "en": "Tuba",
+  "family": "winds",
+  "repo": "sgossner/VSCO-2-CE",
+  "ref": "SFZ",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VSCO 2 CE",
+  "sfz": "TubaSus.sfz",
+  "folders": [
+   "Brass/Tuba"
+  ],
+  "scene": "大象、游行的脚步",
+  "scene_en": "elephants, marching feet",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "didgeridoo",
+  "zh": "迪吉里杜管",
+  "en": "Didgeridoo",
+  "family": "winds",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Aerophones/Lip Aerophones/Didgeridoo.sfz",
+  "folders": [
+   "Aerophones/Lip Aerophones/Didgeridoo"
+  ],
+  "scene": "荒漠、地底",
+  "scene_en": "deserts, underground",
+  "note": "十二个键是十二种吹法，不是音阶。",
+  "note_en": "Twelve keys, twelve articulations. Not a scale.",
+  "effects": true
+ },
+ {
+  "id": "brush-kit",
+  "zh": "鼓刷套鼓",
+  "en": "Drum kit with brushes",
+  "family": "drums",
+  "repo": "sfzinstruments/karoryfer.swirly-drums",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "Karoryfer Samples — Swirly Drums",
+  "sfz": "Programs/Full_kit.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "慵懒的爵士、雨、小酒馆",
+  "scene_en": "lazy jazz, rain, small bars",
+  "note": "60 和 64 是刷子在鼓皮上慢搅、快搅，长音，时值要给够。整体比旋律低 13 到 15 分贝就够了，听得见又不抢。",
+  "note_en": "Keys 60/64 are slow/fast stirs and need full note lengths. Sit the kit 13–15 dB under the tune.",
+  "kit": {
+   "36": "底鼓 kick",
+   "38": "点军鼓 tap",
+   "41": "落地鼓 floor tom",
+   "42": "踩镲闭 closed hat",
+   "44": "脚踩镲 pedal hat",
+   "46": "踩镲开 open hat",
+   "49": "吊镲 crash",
+   "51": "叮叮镲 ride",
+   "60": "慢搅 slow stir",
+   "62": "搅住 mute",
+   "64": "快搅 fast stir"
+  }
+ },
+ {
+  "id": "jazz-kit",
+  "zh": "鼓棒套鼓",
+  "en": "Drum kit with sticks",
+  "family": "drums",
+  "repo": "sfzinstruments/virtuosity_drums",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios & Karoryfer Samples — Virtuosity Drums",
+  "sfz": "Programs/01-basic-kit.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "追车、摇摆、收尾的一下",
+  "scene_en": "chases, swing, the final hit",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "hand-claps",
+  "zh": "拍手",
+  "en": "Claps",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Claps.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Claps"
+  ],
+  "scene": "一群人",
+  "scene_en": "a crowd",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "cajon",
+  "zh": "箱鼓",
+  "en": "Cajón",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Cajon.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Cajon"
+  ],
+  "scene": "街头、木箱子",
+  "scene_en": "street corners",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "shaker",
+  "zh": "沙锤",
+  "en": "Shaker",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Shaker, Small.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Shaker, Small"
+  ],
+  "scene": "走路的碎步",
+  "scene_en": "light footsteps",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "tambourine",
+  "zh": "铃鼓",
+  "en": "Tambourine",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Tambourine 1.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Tambourine 1"
+  ],
+  "scene": "节日",
+  "scene_en": "festivals",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "triangle",
+  "zh": "三角铁",
+  "en": "Triangle",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Triangles.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Triangles"
+  ],
+  "scene": "一个点子冒出来",
+  "scene_en": "an idea appears",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "claves",
+  "zh": "响棒",
+  "en": "Claves",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Claves.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Claves"
+  ],
+  "scene": "拍子木、开场",
+  "scene_en": "curtain up",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "woodblock",
+  "zh": "木鱼",
+  "en": "Woodblock",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Woodblock.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Woodblock"
+  ],
+  "scene": "钟表、小脚步、点头",
+  "scene_en": "clocks, small steps, nods",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "sleigh-bells",
+  "zh": "雪橇铃",
+  "en": "Sleigh bells",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Sleigh Bells.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Sleigh Bells"
+  ],
+  "scene": "冬天",
+  "scene_en": "winter",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "guiro",
+  "zh": "刮瓜",
+  "en": "Güiro",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Guiro.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Guiro"
+  ],
+  "scene": "青蛙、赖皮",
+  "scene_en": "frogs, mischief",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "cowbell",
+  "zh": "牛铃",
+  "en": "Cowbell",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Cowbells.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Cowbells"
+  ],
+  "scene": "牧场、舞池",
+  "scene_en": "pastures, dance floors",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "finger-cymbals",
+  "zh": "指镲",
+  "en": "Finger cymbals",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Finger Cymbals.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Finger Cymbals"
+  ],
+  "scene": "禅、停一下",
+  "scene_en": "stillness",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "crash-cymbals",
+  "zh": "对镲",
+  "en": "Clash cymbals",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Clash Cymbals 1.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Clash Cymbals 1"
+  ],
+  "scene": "庙会、开门",
+  "scene_en": "temple fairs, doors flung open",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "cymbal",
+  "zh": "吊镲",
+  "en": "Suspended cymbal",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Suspended Cymbal 1.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Suspended Cymbal 1"
+  ],
+  "scene": "浪、光一点点亮起来",
+  "scene_en": "waves, light growing",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "gong",
+  "zh": "大锣",
+  "en": "Gong",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Gong 1.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Gong 1"
+  ],
+  "scene": "巨物、结束",
+  "scene_en": "giants, endings",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "mark-tree",
+  "zh": "音树",
+  "en": "Mark tree",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Mark Trees.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Mark Trees"
+  ],
+  "scene": "魔法、转场",
+  "scene_en": "magic, transitions",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "slit-drum",
+  "zh": "木裂鼓",
+  "en": "Slit drum",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Idiophones/Struck Idiophones/Slit Drum.sfz",
+  "folders": [
+   "Idiophones/Struck Idiophones/Slit Drum"
+  ],
+  "scene": "林子、信号",
+  "scene_en": "forests, signals",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "bongos",
+  "zh": "邦戈鼓",
+  "en": "Bongos",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Membranophones/Struck Membranophones/Bongos.sfz",
+  "folders": [
+   "Membranophones/Struck Membranophones/Bongos"
+  ],
+  "scene": "咖啡馆、念诗",
+  "scene_en": "coffee house poetry",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "conga",
+  "zh": "康加鼓",
+  "en": "Conga",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Membranophones/Struck Membranophones/Conga.sfz",
+  "folders": [
+   "Membranophones/Struck Membranophones/Conga"
+  ],
+  "scene": "热天、舞",
+  "scene_en": "heat, dancing",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "darbuka",
+  "zh": "达布卡",
+  "en": "Darbuka",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Membranophones/Struck Membranophones/Darbuka.sfz",
+  "folders": [
+   "Membranophones/Struck Membranophones/Darbuka"
+  ],
+  "scene": "沙漠集市",
+  "scene_en": "desert markets",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "frame-drum",
+  "zh": "手鼓",
+  "en": "Frame drum",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Membranophones/Struck Membranophones/Frame Drum.sfz",
+  "folders": [
+   "Membranophones/Struck Membranophones/Frame Drum"
+  ],
+  "scene": "仪式、心跳",
+  "scene_en": "ritual, heartbeat",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "bass-drum",
+  "zh": "大鼓",
+  "en": "Bass drum",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Membranophones/Struck Membranophones/Bass Drum 1.sfz",
+  "folders": [
+   "Membranophones/Struck Membranophones/Bass Drum 1"
+  ],
+  "scene": "太鼓的替身、落地",
+  "scene_en": "taiko stand-in, landings",
+  "note": "只有一个键。想要不同大小的鼓，自己写个小映射把它拉高拉低（examples 里有）。",
+  "note_en": "One key only. Write a tiny mapping that repitches it if you want several drum sizes."
+ },
+ {
+  "id": "snare",
+  "zh": "军鼓",
+  "en": "Snare drum",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Membranophones/Struck Membranophones/Snare Drum, Modern 1.sfz",
+  "folders": [
+   "Membranophones/Struck Membranophones/Snare Drum, Modern 1"
+  ],
+  "scene": "列队、悬着的一口气",
+  "scene_en": "marching, held breath",
+  "note": "",
+  "note_en": ""
+ },
+ {
+  "id": "timpani",
+  "zh": "定音鼓",
+  "en": "Timpani",
+  "family": "drums",
+  "repo": "sgossner/VCSL",
+  "ref": "sfz",
+  "license": "CC0-1.0",
+  "credit": "Versilian Studios — VCSL",
+  "sfz": "Membranophones/Struck Membranophones/Timpani 1 - Hit.sfz",
+  "folders": [
+   "Membranophones/Struck Membranophones/Timpani 1"
+  ],
+  "scene": "山、命运敲门",
+  "scene_en": "mountains, fate",
+  "note": "五面鼓各有各的脾气，音准能差半个半音，要跟旋律同度时先听一下。",
+  "note_en": "Each drum drifts by up to half a semitone. Check before doubling a tune."
+ },
+ {
+  "id": "body",
+  "zh": "拍腿跺脚打响指",
+  "en": "Body percussion",
+  "family": "drums",
+  "repo": "sfzinstruments/body_percussion",
+  "ref": "",
+  "license": "CC0-1.0",
+  "credit": "sfzinstruments — Body percussion",
+  "sfz": "Programs/body.sfz",
+  "folders": [
+   ""
+  ],
+  "scene": "几个人围着，手边什么都没有",
+  "scene_en": "friends around a table, nothing at hand",
+  "note": "跺脚和响指的录音里有很重的低频轰隆，切掉 70 赫兹以下，跺脚再配一面鼓。",
+  "note_en": " Stomps and snaps carry heavy rumble. Cut below 70 Hz and double the stomp with a drum."
+ }
+]

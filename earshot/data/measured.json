@@ -1,0 +1,1322 @@
+{
+"sax-alto": {
+"range": [
+49,
+81
+],
+"keys": 33,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-1,
+7
+],
+"key_to_key_db": 2.8,
+"mb": 106,
+"speak_ms": 50
+},
+"guitar": {
+"range": [
+33,
+94
+],
+"keys": 60,
+"dynamics_db": 14,
+"ring_s": 1.9,
+"silent_keys": [
+90,
+91
+],
+"octave_off": 0,
+"tuning_cents": [
+-5,
+5
+],
+"key_to_key_db": 8.2,
+"mb": 120
+},
+"piano": {
+"range": [
+21,
+108
+],
+"keys": 88,
+"dynamics_db": 18,
+"ring_s": 2.8,
+"octave_off": 0,
+"tuning_cents": [
+-5,
+13
+],
+"key_to_key_db": 4.7,
+"mb": 714
+},
+"upright-bass": {
+"range": [
+21,
+60
+],
+"keys": 40,
+"dynamics_db": 20,
+"ring_s": 1.6,
+"octave_off": 0,
+"tuning_cents": [
+-23,
+10
+],
+"key_to_key_db": 8.2,
+"mb": 399
+},
+"erhu": {
+"range": [
+62,
+81
+],
+"keys": 20,
+"dynamics_db": 0,
+"ring_s": 2.4,
+"octave_off": 0,
+"tuning_cents": [
+-8,
+21
+],
+"key_to_key_db": 5.4,
+"mb": 89,
+"speak_ms": 70
+},
+"harmonica": {
+"range": [
+48,
+97
+],
+"keys": 50,
+"dynamics_db": 20,
+"ring_s": 4.2,
+"octave_off": 0,
+"tuning_cents": [
+-3,
+7
+],
+"key_to_key_db": 2.7,
+"mb": 28,
+"speak_ms": 50
+},
+"upright-piano": {
+"range": [
+21,
+109
+],
+"keys": 89,
+"dynamics_db": 21,
+"ring_s": 3.1,
+"octave_off": 0,
+"tuning_cents": [
+-12,
+2
+],
+"key_to_key_db": 5.0,
+"mb": 400
+},
+"rhodes": {
+"range": [
+21,
+108
+],
+"keys": 88,
+"dynamics_db": 15,
+"ring_s": 6.0,
+"octave_off": 0,
+"tuning_cents": [
+0,
+5
+],
+"key_to_key_db": 2.3,
+"mb": 93
+},
+"harpsichord": {
+"range": [
+34,
+89
+],
+"keys": 56,
+"dynamics_db": 0,
+"ring_s": 2.2,
+"octave_off": 0,
+"tuning_cents": [
+-7,
+2
+],
+"key_to_key_db": 3.5,
+"mb": 90
+},
+"organ": {
+"range": [
+36,
+97
+],
+"keys": 62,
+"dynamics_db": 0,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-3,
+1
+],
+"key_to_key_db": 5.2,
+"mb": 138
+},
+"vibraphone": {
+"range": [
+53,
+89
+],
+"keys": 37,
+"dynamics_db": 22,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-1,
+2
+],
+"key_to_key_db": 2.4,
+"mb": 95
+},
+"marimba": {
+"range": [
+41,
+97
+],
+"keys": 57,
+"dynamics_db": 19,
+"ring_s": 1.1,
+"octave_off": 0,
+"tuning_cents": [
+-2,
+4
+],
+"key_to_key_db": 5.5,
+"mb": 31
+},
+"xylophone": {
+"range": [
+67,
+109
+],
+"keys": 43,
+"dynamics_db": 20,
+"ring_s": 0.3,
+"octave_off": 0,
+"tuning_cents": [
+12,
+18
+],
+"key_to_key_db": 4.6,
+"mb": 26
+},
+"glockenspiel": {
+"range": [
+79,
+109
+],
+"keys": 31,
+"dynamics_db": 21,
+"ring_s": 1.6,
+"octave_off": 0,
+"tuning_cents": [
+8,
+24
+],
+"key_to_key_db": 3.7,
+"mb": 16
+},
+"tubular-bells": {
+"range": [
+60,
+77
+],
+"keys": 18,
+"dynamics_db": 26,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-23,
+32
+],
+"key_to_key_db": 2.8,
+"mb": 62
+},
+"hand-chimes": {
+"range": [
+60,
+97
+],
+"keys": 38,
+"dynamics_db": 20,
+"ring_s": 1.9,
+"octave_off": 0,
+"tuning_cents": [
+-8,
+12
+],
+"key_to_key_db": 2.8,
+"mb": 41
+},
+"kalimba": {
+"range": [
+59,
+84
+],
+"keys": 26,
+"dynamics_db": 20,
+"ring_s": 0.7,
+"octave_off": 0,
+"tuning_cents": [
+-10,
+27
+],
+"key_to_key_db": 3.4,
+"mb": 21
+},
+"mbira": {
+"range": [
+46,
+86
+],
+"keys": 41,
+"dynamics_db": 20,
+"ring_s": 1.4,
+"octave_off": 0,
+"tuning_cents": [
+-20,
+38
+],
+"key_to_key_db": 2.4,
+"mb": 24
+},
+"balafon": {
+"range": [
+60,
+91
+],
+"keys": 32,
+"dynamics_db": 28,
+"ring_s": 0.3,
+"octave_off": 0,
+"tuning_cents": [
+-15,
+18
+],
+"key_to_key_db": 4.1,
+"mb": 9
+},
+"wine-glasses": {
+"range": [
+74,
+87
+],
+"keys": 14,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-1,
+4
+],
+"key_to_key_db": 3.0,
+"sounding": [
+74,
+75,
+76,
+77,
+78,
+79,
+80,
+81,
+82,
+83,
+84,
+85,
+86,
+87
+],
+"mb": 42
+},
+"banjo": {
+"range": [
+38,
+72
+],
+"keys": 35,
+"dynamics_db": 20,
+"ring_s": 0.3,
+"octave_off": 0,
+"tuning_cents": [
+10,
+49
+],
+"key_to_key_db": 6.1,
+"mb": 25
+},
+"concert-harp": {
+"range": [
+28,
+102
+],
+"keys": 75,
+"dynamics_db": 22,
+"ring_s": 1.6,
+"octave_off": 0,
+"tuning_cents": [
+-13,
+0
+],
+"key_to_key_db": 4.0,
+"mb": 73
+},
+"folk-harp": {
+"range": [
+36,
+93
+],
+"keys": 58,
+"dynamics_db": 19,
+"ring_s": 1.6,
+"octave_off": 0,
+"tuning_cents": [
+-13,
+1
+],
+"key_to_key_db": 5.7,
+"mb": 79
+},
+"strumstick": {
+"range": [
+48,
+84
+],
+"keys": 37,
+"dynamics_db": 27,
+"ring_s": 0.8,
+"octave_off": 0,
+"tuning_cents": [
+-6,
+3
+],
+"key_to_key_db": 4.5,
+"mb": 85
+},
+"dan-tranh": {
+"range": [
+47,
+84
+],
+"keys": 38,
+"dynamics_db": 28,
+"ring_s": 0.9,
+"octave_off": 0,
+"tuning_cents": [
+-13,
+3
+],
+"key_to_key_db": 2.7,
+"mb": 96
+},
+"lyre": {
+"range": [
+64,
+84
+],
+"keys": 21,
+"dynamics_db": 20,
+"ring_s": 1.4,
+"octave_off": 0,
+"tuning_cents": [
+-1,
+1
+],
+"key_to_key_db": 6.4,
+"mb": 228
+},
+"recorder-tenor": {
+"range": [
+60,
+86
+],
+"keys": 27,
+"dynamics_db": 20,
+"ring_s": 6.0,
+"octave_off": 0,
+"tuning_cents": [
+-7,
+4
+],
+"key_to_key_db": 8.4,
+"mb": 35,
+"speak_ms": 30
+},
+"recorder-bass": {
+"range": [
+53,
+79
+],
+"keys": 27,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-8,
+6
+],
+"key_to_key_db": 4.1,
+"mb": 26,
+"speak_ms": 40
+},
+"ocarina": {
+"range": [
+69,
+86
+],
+"keys": 18,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-18,
+15
+],
+"key_to_key_db": 2.6,
+"mb": 43,
+"speak_ms": 15
+},
+"sax-soprano": {
+"range": [
+56,
+88
+],
+"keys": 33,
+"dynamics_db": 22,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-5,
+10
+],
+"key_to_key_db": 2.4,
+"mb": 106,
+"speak_ms": 40
+},
+"sax-tenor": {
+"range": [
+44,
+76
+],
+"keys": 33,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-3,
+4
+],
+"key_to_key_db": 2.0,
+"mb": 106,
+"speak_ms": 40
+},
+"sax-bari": {
+"range": [
+36,
+69
+],
+"keys": 34,
+"dynamics_db": 22,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-5,
+3
+],
+"key_to_key_db": 5.1,
+"mb": 106,
+"speak_ms": 35
+},
+"didgeridoo": {
+"range": [
+60,
+71
+],
+"keys": 12,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65,
+66,
+67,
+68,
+69,
+70,
+71
+],
+"mb": 26
+},
+"brush-kit": {
+"range": [
+35,
+78
+],
+"keys": 33,
+"dynamics_db": 7,
+"ring_s": 1.2,
+"mb": 1742
+},
+"shaker": {
+"range": [
+60,
+67
+],
+"keys": 8,
+"dynamics_db": 20,
+"ring_s": 0.1,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65,
+66,
+67
+],
+"mb": 2
+},
+"tambourine": {
+"range": [
+60,
+62
+],
+"keys": 3,
+"dynamics_db": 14,
+"ring_s": 6.1,
+"sounding": [
+60,
+61,
+62
+],
+"mb": 6
+},
+"triangle": {
+"range": [
+60,
+72
+],
+"keys": 13,
+"dynamics_db": 21,
+"ring_s": 0.1,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65,
+66,
+67,
+68,
+69,
+70,
+71,
+72
+],
+"mb": 71
+},
+"claves": {
+"range": [
+60,
+61
+],
+"keys": 2,
+"dynamics_db": 24,
+"ring_s": 0.2,
+"sounding": [
+60,
+61
+],
+"mb": 2
+},
+"woodblock": {
+"range": [
+60,
+62
+],
+"keys": 3,
+"dynamics_db": 20,
+"ring_s": 0.1,
+"sounding": [
+60,
+61,
+62
+],
+"mb": 2
+},
+"sleigh-bells": {
+"range": [
+60,
+64
+],
+"keys": 5,
+"dynamics_db": 20,
+"ring_s": 0.8,
+"sounding": [
+60,
+61,
+62,
+63,
+64
+],
+"mb": 4
+},
+"finger-cymbals": {
+"range": [
+60,
+60
+],
+"keys": 1,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"sounding": [
+60
+],
+"mb": 2
+},
+"crash-cymbals": {
+"range": [
+60,
+62
+],
+"keys": 3,
+"dynamics_db": 20,
+"ring_s": 0.6,
+"sounding": [
+60,
+61,
+62
+],
+"mb": 14
+},
+"cymbal": {
+"range": [
+60,
+72
+],
+"keys": 13,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65,
+66,
+67,
+68,
+69,
+70,
+71,
+72
+],
+"mb": 50
+},
+"gong": {
+"range": [
+60,
+62
+],
+"keys": 3,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"sounding": [
+60,
+61,
+62
+],
+"mb": 29
+},
+"bongos": {
+"range": [
+60,
+65
+],
+"keys": 6,
+"dynamics_db": 21,
+"ring_s": 0.3,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65
+],
+"mb": 6
+},
+"conga": {
+"range": [
+60,
+65
+],
+"keys": 6,
+"dynamics_db": 29,
+"ring_s": 0.3,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65
+],
+"mb": 5
+},
+"darbuka": {
+"range": [
+60,
+64
+],
+"keys": 5,
+"dynamics_db": 19,
+"ring_s": 0.1,
+"sounding": [
+60,
+61,
+62,
+63,
+64
+],
+"mb": 2
+},
+"frame-drum": {
+"range": [
+60,
+65
+],
+"keys": 6,
+"dynamics_db": 20,
+"ring_s": 0.7,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65
+],
+"mb": 6
+},
+"bass-drum": {
+"range": [
+60,
+60
+],
+"keys": 1,
+"dynamics_db": 19,
+"ring_s": 0.6,
+"sounding": [
+60
+],
+"mb": 4
+},
+"snare": {
+"range": [
+60,
+65
+],
+"keys": 6,
+"dynamics_db": 21,
+"ring_s": 6.1,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65
+],
+"mb": 14
+},
+"timpani": {
+"range": [
+41,
+55
+],
+"keys": 15,
+"dynamics_db": 24,
+"ring_s": 1.9,
+"octave_off": -12,
+"tuning_cents": [
+-65,
+45
+],
+"key_to_key_db": 3.1,
+"mb": 78
+},
+"body": {
+"range": [
+36,
+61
+],
+"keys": 26,
+"dynamics_db": 14,
+"ring_s": 0.2,
+"mb": 59
+},
+"violin": {
+"range": [
+55,
+96
+],
+"keys": 42,
+"dynamics_db": 22,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-14,
+17
+],
+"key_to_key_db": 3.9,
+"mb": 129,
+"speak_ms": 30
+},
+"violin-pizz": {
+"range": [
+55,
+96
+],
+"keys": 42,
+"dynamics_db": 21,
+"ring_s": 0.8,
+"octave_off": 0,
+"tuning_cents": [
+-17,
+5
+],
+"key_to_key_db": 8.7,
+"mb": 129
+},
+"violins": {
+"range": [
+55,
+86
+],
+"keys": 32,
+"dynamics_db": 17,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-7,
+4
+],
+"key_to_key_db": 4.4,
+"mb": 95,
+"speak_ms": 160
+},
+"violas": {
+"range": [
+48,
+86
+],
+"keys": 39,
+"dynamics_db": 22,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-6,
+10
+],
+"key_to_key_db": 3.3,
+"mb": 136,
+"speak_ms": 70
+},
+"cellos": {
+"range": [
+36,
+77
+],
+"keys": 42,
+"dynamics_db": 24,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-8,
+7
+],
+"key_to_key_db": 2.5,
+"mb": 177,
+"speak_ms": 35
+},
+"cello": {
+"range": [
+36,
+84
+],
+"keys": 49,
+"dynamics_db": 16,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-9,
+7
+],
+"key_to_key_db": 6.4,
+"mb": 139,
+"speak_ms": 30
+},
+"contrabass": {
+"range": [
+24,
+60
+],
+"keys": 37,
+"dynamics_db": 18,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-2,
+3
+],
+"key_to_key_db": 5.9,
+"mb": 149,
+"speak_ms": 60
+},
+"flute": {
+"range": [
+60,
+96
+],
+"keys": 37,
+"dynamics_db": 13,
+"ring_s": 5.8,
+"octave_off": 0,
+"tuning_cents": [
+-2,
+5
+],
+"key_to_key_db": 4.3,
+"mb": 115,
+"speak_ms": 60
+},
+"oboe": {
+"range": [
+58,
+89
+],
+"keys": 32,
+"dynamics_db": 24,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-8,
+3
+],
+"key_to_key_db": 10.2,
+"mb": 63,
+"speak_ms": 20
+},
+"clarinet": {
+"range": [
+50,
+90
+],
+"keys": 41,
+"dynamics_db": 14,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-2,
+4
+],
+"key_to_key_db": 3.4,
+"mb": 63,
+"speak_ms": 120
+},
+"bassoon": {
+"range": [
+36,
+72
+],
+"keys": 37,
+"dynamics_db": 15,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-1,
+1
+],
+"key_to_key_db": 6.7,
+"mb": 66,
+"speak_ms": 50
+},
+"recorder-soprano": {
+"range": [
+72,
+98
+],
+"keys": 27,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+0,
+11
+],
+"key_to_key_db": 4.5,
+"mb": 30,
+"speak_ms": 30
+},
+"recorder-alto": {
+"range": [
+65,
+91
+],
+"keys": 27,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-5,
+6
+],
+"key_to_key_db": 9.1,
+"mb": 54,
+"speak_ms": 25
+},
+"trumpet": {
+"range": [
+52,
+84
+],
+"keys": 33,
+"dynamics_db": 26,
+"ring_s": 3.9,
+"octave_off": 0,
+"tuning_cents": [
+-6,
+8
+],
+"key_to_key_db": 4.3,
+"mb": 114,
+"speak_ms": 20
+},
+"trumpet-muted": {
+"range": [
+58,
+84
+],
+"keys": 27,
+"dynamics_db": 31,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-1,
+5
+],
+"key_to_key_db": 4.6,
+"mb": 114,
+"speak_ms": 20
+},
+"horn": {
+"range": [
+33,
+77
+],
+"keys": 45,
+"dynamics_db": 18,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-7,
+6
+],
+"key_to_key_db": 4.7,
+"mb": 80,
+"speak_ms": 50
+},
+"trombone": {
+"range": [
+41,
+67
+],
+"keys": 27,
+"dynamics_db": 20,
+"ring_s": 5.6,
+"octave_off": 0,
+"tuning_cents": [
+-6,
+5
+],
+"key_to_key_db": 6.4,
+"mb": 82,
+"speak_ms": 170
+},
+"tuba": {
+"range": [
+29,
+62
+],
+"keys": 34,
+"dynamics_db": 27,
+"ring_s": 3.0,
+"octave_off": 0,
+"tuning_cents": [
+-26,
+7
+],
+"key_to_key_db": 9.1,
+"mb": 39,
+"speak_ms": 60
+},
+"hand-claps": {
+"range": [
+60,
+61
+],
+"keys": 2,
+"dynamics_db": 24,
+"ring_s": 0.1,
+"sounding": [
+60,
+61
+],
+"mb": 1
+},
+"cajon": {
+"range": [
+60,
+62
+],
+"keys": 3,
+"dynamics_db": 26,
+"ring_s": 0.1,
+"sounding": [
+60,
+61,
+62
+],
+"mb": 4
+},
+"guiro": {
+"range": [
+60,
+63
+],
+"keys": 4,
+"dynamics_db": 20,
+"ring_s": 0.7,
+"sounding": [
+60,
+61,
+62,
+63
+],
+"mb": 3
+},
+"cowbell": {
+"range": [
+60,
+65
+],
+"keys": 6,
+"dynamics_db": 20,
+"ring_s": 0.2,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65
+],
+"mb": 3
+},
+"mark-tree": {
+"range": [
+60,
+65
+],
+"keys": 6,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"sounding": [
+60,
+61,
+62,
+63,
+64,
+65
+],
+"mb": 19
+},
+"slit-drum": {
+"range": [
+60,
+61
+],
+"keys": 2,
+"dynamics_db": 21,
+"ring_s": 0.3,
+"sounding": [
+60,
+61
+],
+"mb": 1
+},
+"piccolo": {
+"range": [
+79,
+103
+],
+"keys": 25,
+"dynamics_db": 20,
+"ring_s": 6.1,
+"octave_off": 0,
+"tuning_cents": [
+-5,
+8
+],
+"key_to_key_db": 2.6,
+"mb": 12,
+"speak_ms": 50
+},
+"jazz-kit": {
+"range": [
+35,
+84
+],
+"keys": 49,
+"dynamics_db": 26,
+"ring_s": 0.1,
+"mb": 1420
+},
+"psaltery": {
+"range": [
+67,
+91
+],
+"keys": 25,
+"dynamics_db": 19,
+"ring_s": 2.0,
+"octave_off": 0,
+"tuning_cents": [
+-11,
+-3
+],
+"key_to_key_db": 4.9,
+"mb": 41
+}
+}

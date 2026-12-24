@@ -1,0 +1,122 @@
+<p align="center"><a href="https://shangshang21.github.io/earshot/"><img src="docs/cover.png" alt="earshot" width="100%"></a></p>
+
+# earshot
+
+A crate of real instruments, and an ear. For models that can write music but cannot hear it.
+
+Hear every instrument: https://shangshang21.github.io/earshot/
+
+[中文](README.md) · [Notes for models](AGENTS.md) · [Score format](docs/SCORE.md)
+
+## What it does
+
+Language models can write a score. Asked to make it sound, most stack sine waves into a “piano” that rings like a doorbell, and they cannot tell whether anyone will hear what they wrote.
+
+| | |
+|---|---|
+| **Instruments** | 79 recordings of real instruments. Author, licence, size, true range, silent keys, tuning and fitting scenes, all in one JSON file |
+| **Playing** | A JSON score goes in, music comes out. Scoops, slurs, pedal, finger spread and perceived loudness are taken care of |
+| **Listening** | Audio or video goes in, notes, tempo, key, chords and loudness come out as text. With a score it checks every note |
+
+## Start
+
+```bash
+pip install git+https://github.com/shangshang21/earshot
+```
+
+```bash
+earshot play examples/rain-after-work.json --get -o rain.wav
+```
+
+```bash
+earshot hear rain.wav --against rain.notes.json --png rain.png
+```
+
+Python 3.10 or newer. `--get` downloads missing instruments from their original authors.
+
+![What the ear hears](docs/roll.png)
+
+Grey bars are what it heard. Circles are what the score says: green was heard, red was not.
+
+## Scenes
+
+`earshot scene rain` prints a full recipe: who leads, who supports, how fast, where to leave space.
+
+| Scene | Instruments | bpm |
+|---|---|---|
+| Rainy night | Rhodes electric piano, Upright bass, plucked, Drum kit with brushes, Vibraphone | 68–80 |
+| City at night | Alto sax, Rhodes electric piano, Upright bass, plucked, Drum kit with brushes | 100–126 |
+| Open road | Clean guitar, Harmonica, Upright bass, plucked, Shaker | 96–112 |
+| Homesick | Upright piano, Oboe, Solo cello, Harmonica | 56–72 |
+| Lake and sea | Concert harp, Tenor recorder, Bowed double bass, Suspended cymbal | 54–70 |
+| River town, China | Erhu, Đàn tranh (zither), Woodblock, Bass recorder | 58–72 |
+| Temple fair | Erhu, Clash cymbals, Gong, Bass drum, Claves | 112–138 |
+| Ukiyo-e, Japan | Đàn tranh (zither), Bass recorder, Claves, Bass drum | 60–120 |
+| Snow, Christmas | Glockenspiel, Concert harp, Sleigh bells, Cello section | 66–90 |
+| Morning | Flute, Violin section, Hand chimes, Concert harp | 72–96 |
+| Tension, being followed | Bowed double bass, Grand piano, Erhu, Frame drum | 60–96 |
+| Slapstick, chase | Clarinet, Tuba, Xylophone, Drum kit with sticks, Solo violin, pizzicato | 132–176 |
+| Childhood, afternoon | Kalimba, Soprano recorder, Strumstick, Claps | 84–104 |
+| Farewell, reunion | Solo cello, Grand piano, Viola section, French horn | 50–68 |
+| Vast and ancient | Pipe organ, Bowed double bass, Gong, Didgeridoo, Wine glasses | 40–60 |
+| Tavern, fantasy | Lyre, Folk harp, Ocarina, Frame drum, Tambourine | 92–126 |
+
+## In the crate
+
+| | |
+|---|---|
+| Keys | Grand piano, Upright piano, Rhodes electric piano, Harpsichord, Pipe organ |
+| Mallets | Vibraphone, Marimba, Xylophone, Glockenspiel, Tubular bells, Hand chimes, Kalimba, Mbira, Balafon, Wine glasses |
+| Plucked | Clean guitar, Banjo (muted), Concert harp, Folk harp, Strumstick, Đàn tranh (zither), Lyre, Psaltery, Upright bass, plucked |
+| Bowed | Solo violin, Solo violin, pizzicato, Violin section, Viola section, Cello section, Solo cello, Bowed double bass, Erhu |
+| Winds and brass | Flute, Piccolo, Oboe, Clarinet, Bassoon, Soprano recorder, Alto recorder, Tenor recorder, Bass recorder, Ocarina, Harmonica, Soprano sax, Alto sax, Tenor sax, Baritone sax, Trumpet, Muted trumpet, French horn, Trombone, Tuba, Didgeridoo |
+| Drums | Drum kit with brushes, Drum kit with sticks, Claps, Cajón, Shaker, Tambourine, Triangle, Claves, Woodblock, Sleigh bells, Güiro, Cowbell, Finger cymbals, Clash cymbals, Suspended cymbal, Gong, Mark tree, Slit drum, Bongos, Conga, Darbuka, Frame drum, Bass drum, Snare drum, Timpani, Body percussion |
+
+## Where it came from
+
+A set of short films drawn in code had soundtracks made of computed waveforms. The first person to watch one said the piano seemed to have only one key, a low one. The score had more than sixty melody notes. By the numbers the bass was quiet; to a human ear it covered everything. The model could not hear, so it did not know. The ear came first, then the real instruments.
+
+## Pitfalls
+
+1. **Bass looks quiet and is all anyone hears.** Keep it about 12 dB under the tune, A-weighted.
+2. **Labels and sound can be an octave apart.** Upright bass is mapped high; erhu, cello, xylophone, glockenspiel and piccolo are mapped low. Corrected here.
+3. **Some mapped keys are silent**, such as the lowest five of the alto sax. You get an error here.
+4. **Some recordings are out of tune.** The đàn tranh’s C♯ is half a semitone sharp. A per-key correction is applied.
+5. **Some instruments install and say nothing.** The psaltery’s samples sit in the wrong folder upstream. The installer repairs the paths.
+6. **Do not squash it.** Compression and saturation sand off what makes a recording real.
+7. **Winds and strings are not keyboards.** Scoop, slur, delay the vibrato.
+8. **Nobody plays that exactly.** Let the tune lag 20 to 30 ms and spread the chords.
+9. **Check where the picture comes from** before you choose an instrument.
+10. **Leaving space is writing.**
+
+## Limits
+
+- Transcription misses very soft notes and hears some overtones as octaves. Read percentages.
+- Chords are guesses; rich jazz voicings come out roughly right.
+- It can tell you a note is audible, not that the music is good. Ask a person.
+- Tested on macOS (Apple silicon). Packages exist for Windows and Linux; not tested there yet.
+
+## Whose recordings
+
+No instrument samples are stored here, only a four-second clip of each in `docs/clips`. CC BY instruments need credit in your work; copy the first column.
+
+| Credit | Licence | Count |
+|---|---|---|
+| [Alexander Holm — Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano) | CC-BY-3.0 | 1 |
+| [Versilian Studios — VCSL](https://github.com/sgossner/VCSL) | CC0-1.0 | 48 |
+| [Jeff Learman — jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d) | CC-BY-4.0 | 1 |
+| [Karoryfer Samples — Emilyguitar](https://github.com/sfzinstruments/karoryfer.emilyguitar) | CC0-1.0 | 1 |
+| [itsclipping — ganjo](https://github.com/sfzinstruments/ganjo) | CC0-1.0 | 1 |
+| [Karoryfer Samples — Cithara Barbarica](https://github.com/sfzinstruments/cithara-barbarica) | CC0-1.0 | 1 |
+| [Karoryfer Samples — Sneakybass](https://github.com/sfzinstruments/karoryfer.sneakybass) | CC0-1.0 | 1 |
+| [Versilian Studios — VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE) | CC0-1.0 | 16 |
+| [Karoryfer Samples & bigcat Instruments](https://github.com/sfzinstruments/karoryfer-bigcat.cello) | CC0-1.0 | 1 |
+| [aliexpress-erhu contributors](https://github.com/sfzinstruments/aliexpress-erhu) | CC0-1.0 | 1 |
+| [MTG (UPF) / kinwie — MTG Solo Saxophones](https://github.com/sfzinstruments/MTG.SoloSax) | CC-BY-4.0 | 4 |
+| [Karoryfer Samples — Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums) | CC0-1.0 | 1 |
+| [Versilian Studios & Karoryfer Samples — Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) | CC0-1.0 | 1 |
+| [sfzinstruments — Body percussion](https://github.com/sfzinstruments/body_percussion) | CC0-1.0 | 1 |
+
+Transcription model from Spotify’s [Basic Pitch](https://github.com/spotify/basic-pitch) (Apache-2.0). Playback by [sfizz](https://sfz.tools/sfizz/) (BSD-2) through [pysfizz](https://pypi.org/project/pysfizz/). None of this would exist if these people had not shared first.
+
+Code is MIT.
