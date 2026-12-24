@@ -51,7 +51,12 @@ class Band:
                 x = k * .012; s.bend(name, t - early + x, -c * max(0, 1 - x / .1) ** 1.6 + vibrato * np.clip((x - .3) / .5, 0, 1) * np.sin(2 * np.pi * 5 * x))
             s.bend(name, t - early + d + .02, 0)
     def render(s, name):
-        """弹这一个声部，回来一个 (采样数, 2) 的数组。"""
+        """弹这一个声部，回来一个 (采样数, 2) 的数组。采样器偶尔来不及读盘，整段空白，那就再弹一遍。"""
+        for _ in range(4):
+            x = s._render(name)
+            if np.abs(x).max() > 1e-6 or not any(e[1] == 1 for e in s.ev[name]): break
+        return x
+    def _render(s, name):
         from pysfizz import _sfizz; from pysfizz.synth import suppress_stderr
         f, voices, cc, info = s.src[name]; y = _sfizz.Synth(SR, BLK); y.enable_freewheeling()
         with suppress_stderr(): ok = y.load_sfz_file(f)
@@ -70,6 +75,9 @@ def aweight(y):
 def loud(x):
     """只量它在响的时候有多响。"""
     y = aweight(x.mean(1)); n = SR // 4; e = np.sqrt((y[:len(y) // n * n].reshape(-1, n)**2).mean(1)); e = e[e > e.max() * .05]; return float(e.mean()) if len(e) else 1e-9
+def dark(x, hz):
+    """把高音慢慢收掉：hz 以上每高一倍减 12 分贝。小号、口琴、二胡刺耳的时候用。Gentle low-pass, 12 dB per octave."""
+    return sosfilt(butter(2, hz, fs=SR, output='sos'), x, axis=0)
 def level(x, db, ref=.027): return x * (ref * 10**(db / 20) / loud(x))
 def ride(x, notes, span=18, lag=.02):
     """推子：采样里每个键录得有轻有重，逐个音量一遍，推回谱子上写的轻重。只用在一次只响一个音的旋律上。"""

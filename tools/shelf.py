@@ -100,7 +100,13 @@ MORE = dict(                                                                  # 
     clarinet=('A#4 附近那组录音，泛音比本音响，听着像高八度。长音起得慢，要提前按。', 'Samples around A#4 have an overtone louder than the note, so it can read an octave high. Long notes speak late; start early.'),
     strumstick=('碰哪根弦都带出 G4 和 C5 的共鸣，写 C 大调最顺，别的调会糊。', 'Every string wakes the G4 and C5 resonance: lovely in C major, muddy elsewhere.'),
     body=('跺脚和响指的录音里有很重的低频轰隆，切掉 70 赫兹以下，跺脚再配一面鼓。', 'Stomps and snaps carry heavy rumble. Cut below 70 Hz and double the stomp with a drum.'))
-MORE['trumpet-muted'] = ('高次泛音很冲，削掉 4 千赫以上就不刺了。', 'Very bright overtones. Roll off above 4 kHz.')
+MORE['trumpet-muted'] = ('高次泛音很冲，在谱子里写 `"tone": 1500` 压暗就不刺了。', 'Very bright overtones; set `"tone": 1500` in the score.')
+MORE['kalimba'] = ('手工调的音，不在平均律上：标 83、84 的那两根高了半个半音，别用；75、76 高 27 音分，73、74 高 19，63、64 高 15。跟别的琴合奏，挑准的那几根写。', 'Hand tuned, not equal tempered: keys 83/84 are 51 cents sharp (avoid), 75/76 +27, 73/74 +19, 63/64 +15. In an ensemble, write for the true ones.')
+MORE['mbira'] = ('音高是部落里自己的调法：46 到 48 高 37 音分，49 到 51 低 21，59、60 高 30。独奏很美，合奏要绕开。', 'Its own traditional tuning: 46–48 +37 cents, 49–51 −21, 59/60 +30. Beautiful alone; steer around those with other instruments.')
+MORE['finger-cymbals'] = ('余音很长，别排密。', 'Rings long. Space the hits.')
+MORE['cymbal'] = ('60 到 66 键是从小到大滚上去的一整段，不是一下；要一声就用别的键。', 'Keys 60–66 are swelling rolls, not single hits.')
+MORE['shaker'] = ('60 键是连着摇的一整段，单下用别的键。', 'Key 60 is a continuous roll; use the others for single shakes.')
+MORE['bass-drum'] = ('第二面鼓的 60、61 键几乎没声音，换旁边的键。', 'On bass drum 2, keys 60/61 are nearly silent; use a neighbour.')
 MORE['wine-glasses'] = ('起音约十分之一秒，弹不快。', 'Takes about a tenth of a second to speak. Not for fast notes.')
 for s in S:
     if s['id'] in MORE: s['note'] = s['note'] + MORE[s['id']][0]; s['note_en'] = s['note_en'].rstrip() + ' ' + MORE[s['id']][1]

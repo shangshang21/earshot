@@ -28,6 +28,7 @@ One JSON file. Time in beats, pitch as heard (`"F#4"` or MIDI 66), velocity 0–
 | `db` | 按人耳算的音量，主旋律写 0 loudness relative to the lead, A-weighted |
 | `pan` | −1 左，1 右 |
 | `reverb` | 送多少到屋子里 0 到 1 reverb send |
+| `tone` | 压暗：多少赫兹以上收掉，如 `3000`；刺耳的管乐用 low-pass in Hz for harsh winds |
 | `pedal` | `[[踩下的拍, 抬起的拍], …]` sustain pedal |
 | `roll` | 和弦里手指前后差几秒 chord spread in seconds |
 | `scoop` `vibrato` | 只对 `lead`：上滑和颤音的深度，单位音分 cents |
