@@ -21,7 +21,7 @@ Language models can write a score. Asked to make it sound, most stack sine waves
 ## Start
 
 ```bash
-pip install git+https://github.com/shangshang21/earshot
+git clone https://github.com/shangshang21/earshot && cd earshot && pip install .
 ```
 
 ```bash

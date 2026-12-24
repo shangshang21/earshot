@@ -24,7 +24,7 @@ https://shangshang21.github.io/earshot/
 1. 装上，要 Python 3.10 以上
 
 ```bash
-pip install git+https://github.com/shangshang21/earshot
+git clone https://github.com/shangshang21/earshot && cd earshot && pip install .
 ```
 
 2. 弹一份谱子，缺的乐器自动去原作者那里下载
