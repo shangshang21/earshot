@@ -72,6 +72,10 @@ Grey bars are what it heard. Circles are what the score says: green was heard, r
 | Winds and brass | Flute, Piccolo, Oboe, Clarinet, Bassoon, Soprano recorder, Alto recorder, Tenor recorder, Bass recorder, Ocarina, Harmonica, Soprano sax, Alto sax, Tenor sax, Baritone sax, Trumpet, Muted trumpet, French horn, Trombone, Tuba, Didgeridoo |
 | Drums | Drum kit with brushes, Drum kit with sticks, Claps, Cajón, Shaker, Tambourine, Triangle, Claves, Woodblock, Sleigh bells, Güiro, Cowbell, Finger cymbals, Clash cymbals, Suspended cymbal, Gong, Mark tree, Slit drum, Bongos, Conga, Darbuka, Frame drum, Bass drum, Snare drum, Timpani, Body percussion |
 
+## What the colours mean
+
+On the site, hue is the family (keys, mallets, plucked, bowed, winds, drums) and depth is measured from the recording: dull voices are dark, bright ones are light. The cover is one of ten records, drawn from its own spectrum, and changes with every visit.
+
 ## Where it came from
 
 A set of short films drawn in code had soundtracks made of computed waveforms. The first person to watch one said the piano seemed to have only one key, a low one. The score had more than sixty melody notes. By the numbers the bass was quiet; to a human ear it covered everything. The model could not hear, so it did not know. The ear came first, then the real instruments.

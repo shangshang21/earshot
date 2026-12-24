@@ -24,6 +24,9 @@ CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/  
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
+封面上的十张唱片（`docs/clips/_rain`、`_eatery`、`_lake`、`_line`、`_river`、`_watchman`、`_shift`、`_puppet`、`_road`、`_strand`）是用上表里的乐器合奏的，曲子都是原创。其中 Salamander Grand Piano V3 是 CC BY 3.0，jRhodes3d 和 MTG Solo Saxophones 是 CC BY 4.0，其余 CC0。改动：重新演奏、混音、剪短。
+The ten cover records are original pieces performed on the instruments above. Changes: re-performed, mixed, trimmed.
+
 `_good.mp3` 和 `_bad.mp3`（示范曲）用到了 jRhodes3d 和 MTG Solo Saxophones，均为 CC BY 4.0。改动：重新演奏、混音。
 
 听写 / Transcription: Basic Pitch, Copyright 2022 Spotify AB, Apache-2.0. `earshot/data/basic-pitch.onnx` 原样未改；`earshot/transcribe.py` 改编自它的后处理代码。

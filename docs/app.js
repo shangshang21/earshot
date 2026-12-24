@@ -11,14 +11,15 @@ function rings(g, pr, cx, cy, r0, r1, a0, a1, ink, played = 1, gain = 1) {
       if (v > 1) { g.globalAlpha = t / n < played ? 1 : .34; g.lineWidth = Math.max(.6, st * .94 * Math.pow(v / 9, 1.25) * gain); g.beginPath(); g.arc(cx, cy, r, a0 + t * da, a0 + u * da + .002); g.stroke() } t = u } }
   g.globalAlpha = 1;
 }
-function tileDraw(c, s, played = 1) { const [g, w, h, d] = fit(c); if (!P[s.id] || !w) return; const big = h / d > 360; rings(g, P[s.id], w * .03, h * .965, w * .13, h * (big ? .80 : .775), -Math.PI / 2, 0, s.family === 'mallets' ? '#101215' : '#fff', played) }
+function tileDraw(c, s, played = 1) { const [g, w, h, d] = fit(c); if (!P[s.id] || !w) return; const big = h / d > 360; const Q = Math.PI / 2, [cx, cy, r0, r1, a0, a1] = { keys: [w * .03, h * .965, w * .13, h * (big ? .80 : .775), -Q, 0], bowed: [w * .97, h * .965, w * .13, h * (big ? .80 : .775), -2 * Q, -Q], plucked: [w * .5, h * .90, w * .07, Math.min(w * .47, h * .66), -2 * Q, 0], winds: [w * .02, h * .53, w * .08, Math.min(w * .93, h * .355), -Q, Q], mallets: [w * .5, h * .54, w * .07, Math.min(w * .45, h * .34), -Q, 3 * Q], drums: [w * .5, h * .54, w * .15, w * .72, -Q, 3 * Q] }[s.family]; rings(g, P[s.id], cx, cy, r0, r1, a0, a1, s.ink ? '#101215' : '#fff', played) }
 function stop() { au.pause(); cancelAnimationFrame(raf); if (cur) { cur.end(); cur = null } }
 function run(src, step, end, from = 0) { const same = cur && cur.src === src; stop(); if (same) return false; au.src = src; const me = cur = { src, end }; if (from) au.addEventListener('loadedmetadata', () => au.currentTime = from, { once: true }); au.play().catch(() => { if (cur === me) stop() });
   const k = () => { if (cur !== me) return; if (au.ended) { stop(); return } step(au.currentTime, au.duration || 1); raf = requestAnimationFrame(k) }; k(); return true }
 const say = (s, c) => run(`clips/${s.id}.mp3`, (t, d) => tileDraw(c, s, t / Math.min(d, 4)), () => tileDraw(c, s, 1));
 // —— 墙 ——
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { tileDraw($('canvas', e.target), e.target._s); io.unobserve(e.target) } }), { rootMargin: '500px' });
-function tile(s) { const b = document.createElement('button'); b.className = 'tile'; b.dataset.f = s.family; b.style.setProperty('--c', `var(--${s.family})`); b._s = s; b.innerHTML = `<canvas></canvas><b></b><i></i>`; label(b); return b }
+const paint = (e, s) => { e.style.setProperty('--c', s.tone); e.style.setProperty('--k', s.ink ? '#101215' : '#fff') };
+function tile(s) { const b = document.createElement('button'); b.className = 'tile'; b.dataset.f = s.family; paint(b, s); b._s = s; b.innerHTML = `<canvas></canvas><b></b><i></i>`; label(b); return b }
 function label(b) { const s = b._s; $('b', b).textContent = T(s.zh, s.en); $('i', b).textContent = T(s.scene, s.scene_en) }
 const recipe = (q) => q && SC.find((c) => c.zh === q || c.en.toLowerCase() === q || c.words.split(' ').includes(q) || c.words.split(' ').some((w) => w.length > 1 && q.includes(w)) || c.zh.includes(q));
 function match(s, q, r) { if (fam && s.family !== fam) return false; if (!q) return true; if (r && r.cast.includes(s.id)) return true; return [s.id, s.zh, s.en, s.scene, s.scene_en].join(' ').toLowerCase().includes(q) }
@@ -31,7 +32,7 @@ function filter() {
   $$('#sc button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q.toLowerCase() === q)); $$('#fm button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === fam));
 }
 function open(s) {
-  const C = $('#card'); C.innerHTML = ''; C.style.setProperty('--c', `var(--${s.family})`); const t = tile(s); t.setAttribute('aria-label', T('再听一遍', 'Play again')); C.append(t); const I = document.createElement('div'); I.id = 'info';
+  const C = $('#card'); C.innerHTML = ''; paint(C, s); const t = tile(s); t.setAttribute('aria-label', T('再听一遍', 'Play again')); C.append(t); const I = document.createElement('div'); I.id = 'info';
   const hole = new Set(s.silent_keys || []), drum = s.effects || (s.family === 'drums' && s.id !== 'timpani'), cc = s.cc ? Object.entries(s.cc).map(([a, b]) => `CC${a} ${b}`).join('，') : '';
   const kb = drum ? '' : `<div id="kb" title="${nn(s.range[0])} – ${nn(s.range[1])}">${Array.from({ length: 88 }, (_, i) => i + 21).map((k) => `<span class="${k >= s.range[0] && k <= s.range[1] ? (hole.has(k) ? 'hole' : 'on') : ''}${[1, 3, 6, 8, 10].includes(k % 12) ? ' black' : ''}"></span>`).join('')}</div>`;
   const rows = [[T('能弹', 'Range'), drum ? (s.sounding ? T('键 ', 'keys ') + s.sounding.join(' ') : s.kit ? Object.entries(s.kit).map(([a, b]) => `${a} ${zh() ? b.replace(/ [a-z].*$/i, '') : b.replace(/^[^a-z]+/i, '')}`).join(T('，', ', ')) : `${s.range[0]}–${s.range[1]}`) : `${nn(s.range[0])} – ${nn(s.range[1])}（${s.range[0]}–${s.range[1]}）${hole.size ? T('，其中 ', ', silent: ') + [...hole].map(nn).join(' ') + T(' 没有录音', '') : ''}`],
@@ -41,10 +42,18 @@ function open(s) {
 }
 function cmds(e = document) { $$('.cmd', e).forEach((b) => { if (b._c) return; b._c = b.textContent; b.append(Object.assign(document.createElement('em'), { textContent: T('复制', 'Copy') })); b.onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(b._c) } catch { ok = false } const m = $('em', b); m.textContent = ok ? T('复制好了', 'Copied') : T('长按选中复制', 'Select to copy'); setTimeout(() => m.textContent = T('复制', 'Copy'), 1600) } }) }
 // —— 首屏唱片 ——
-let spin = 0;
-function disc(p) { const [g, w, h] = fit($('#disc')); if (!E.good) return; const c = w / 2, a = -Math.PI * .75 - (p < 0 ? spin : p * TAU); g.save(); rings(g, E.good.print, c, c, w * .085, w * .492, a, a + TAU, '#fff', p < 0 ? 1 : p + .0001, 1.05); g.fillStyle = '#fff'; g.beginPath(); g.arc(c, c, w * .012, 0, TAU); g.fill(); if (p >= 0) { g.strokeStyle = '#101215'; g.lineWidth = w * .0035; const q = -Math.PI * .75; g.beginPath(); g.moveTo(c + Math.cos(q) * w * .05, c + Math.sin(q) * w * .05); g.lineTo(c + Math.cos(q) * w * .5, c + Math.sin(q) * w * .5); g.stroke() } g.restore() }
+let spin = Math.random(), RE = [], rec = null, look = null;
+// 底、圈、输入框里的字。每次打开随机配一张唱片，不和上回重样
+const LOOK = [['#cf1130', '#fff'], ['#2338d6', '#fff'], ['#0a7a52', '#fff'], ['#f2a900', '#101215'], ['#101215', '#ffc21f'], ['#ff6a3d', '#101215'], ['#f6bfcc', '#a30f36'], ['#0b3b46', '#8fe3c8'], ['#dcdfd3', '#2338d6'], ['#5b2ba6', '#ffd3ee'], ['#8fd0ea', '#0b2447'], ['#cfe34c', '#17301f'], ['#7a1f2b', '#ffd9a0'], ['#e9e2cf', '#c23a1a']];
+const bags = {}, other = (n, was) => { const b = bags[n] ??= []; if (!b.length) { b.push(...Array(n).keys()); for (let i = n - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } if (b[n - 1] === was) b.reverse() } return b.pop() };      // 洗一副牌，发完再洗
+function dress(first) {
+  let was = {}; try { was = JSON.parse(localStorage.getItem('record') || '{}') } catch {} const r = other(RE.length, first ? was.r : RE.indexOf(rec)), k = other(LOOK.length, first ? was.k : LOOK.indexOf(look)); stop(); rec = RE[r]; look = LOOK[k]; localStorage.setItem('record', JSON.stringify({ r, k }));
+  root.style.setProperty('--bg', look[0]); root.style.setProperty('--fg', look[1]); const dark = (c) => { const n = parseInt(c.slice(1).replace(/^(.)(.)(.)$/, '$1$1$2$2$3$3'), 16); return ((n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) }; root.style.setProperty('--bg-ink', dark(look[0]) < 130 && look[0] !== '#101215' ? look[0] : dark(look[1]) < 130 && look[1] !== '#101215' ? look[1] : '#cf1130'); named(); disc(-1);
+}
+function named() { if (!rec) return; $('#rn').textContent = T(`放一段《${rec.zh}》`, `Play “${rec.en}”`); $('#tm').textContent = mm(rec.seconds) }
+function disc(p) { const [g, w, h] = fit($('#disc')); if (!rec) return; const c = w / 2, a = -Math.PI * .75 - (p < 0 ? spin : p * TAU); g.save(); rings(g, rec.print, c, c, w * .085, w * .492, a, a + TAU, look[1], p < 0 ? 1 : p + .0001, 1.05); g.fillStyle = look[1]; g.beginPath(); g.arc(c, c, w * .012, 0, TAU); g.fill(); if (p >= 0) { g.strokeStyle = look[0] === '#101215' ? '#fff' : '#101215'; g.lineWidth = w * .0035; const q = -Math.PI * .75; g.beginPath(); g.moveTo(c + Math.cos(q) * w * .05, c + Math.sin(q) * w * .05); g.lineTo(c + Math.cos(q) * w * .5, c + Math.sin(q) * w * .5); g.stroke() } g.restore() }
 const mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-function heroPlay() { const on = run('clips/_good.mp3', (t, d) => { disc(t / d); $('#tm').textContent = mm(t) }, () => { $('#pi').setAttribute('d', 'M3 1l13 8-13 8z'); $('#tm').textContent = mm(E.good.seconds); disc(-1) }); if (on) $('#pi').setAttribute('d', 'M2 1h5v16H2zM11 1h5v16h-5z') }
+function heroPlay() { const on = run(`clips/_${rec.id}.mp3`, (t, d) => { disc(t / d); $('#tm').textContent = mm(t) }, () => { $('#pi').setAttribute('d', 'M3 1l13 8-13 8z'); named(); disc(-1) }); if (on) $('#pi').setAttribute('d', 'M2 1h5v16H2zM11 1h5v16h-5z') }
 // —— 耳朵 ——
 let mix = 'good', at = 0;
 function roll(p = -1) {
@@ -71,15 +80,15 @@ const PIT = [
   ['听写工具会听错，看比例', '很轻的音会漏，泛音会被听成高八度，快的地方会糊。别抠单个音，看“旋律听见几成”和两种混音之间的差别。', 'The ear makes mistakes too', 'It misses very soft notes, hears overtones as octaves, and blurs fast runs. Read percentages and compare mixes; do not argue with single notes.']];
 function lang() {
   root.lang = L; document.title = T('earshot：一箱真乐器，一只耳朵', 'earshot: real instruments and an ear for models'); $('#q').placeholder = T('一个场景', 'a scene'); $$('.tile').forEach(label); $$('.n').forEach((e) => e.textContent = D.length); $$('.cmd em').forEach((m) => m.textContent = T('复制', 'Copy'));
-  $('#sc').innerHTML = SC.map((s) => `<button data-q="${T(s.zh, s.en)}">${T(s.zh, s.en)}</button>`).join(''); $('#fm').innerHTML = Object.entries(FAM).map(([k, v]) => `<button data-f="${k}" style="--c:${k === 'mallets' ? '#a06f00' : `var(--${k})`}">${T(...v)}</button>`).join('');
+  $('#sc').innerHTML = SC.map((s) => `<button data-q="${T(s.zh, s.en)}">${T(s.zh, s.en)}</button>`).join(''); $('#fm').innerHTML = Object.entries(FAM).map(([k, v]) => `<button data-f="${k}" style="--c:${`var(--${k})`}">${T(...v)}</button>`).join('');
   $('#pl').innerHTML = PIT.map((p) => `<li><h3>${T(p[0], p[2])}</h3><p>${T(p[1], p[3])}</p></li>`).join('');
-  const C = {}; D.forEach((s) => (C[s.credit] ??= { s, n: 0 }).n++); $('#cr').innerHTML = Object.values(C).map(({ s, n }) => `<li><a href="https://github.com/${s.repo}">${s.credit}</a>　${s.license}　${T(`${n} 件`, `${n}`)}</li>`).join(''); filter(); ear();
+  const C = {}; D.forEach((s) => (C[s.credit] ??= { s, n: 0 }).n++); $('#cr').innerHTML = Object.values(C).map(({ s, n }) => `<li><a href="https://github.com/${s.repo}">${s.credit}</a>　${s.license}　${T(`${n} 件`, `${n}`)}</li>`).join(''); filter(); ear(); named();
 }
-Promise.all(['data.json', 'prints.json', 'ear.json', 'scenes.json'].map((f) => fetch(f).then((r) => r.json()))).then(([d, p, e, sc]) => {
-  SC = sc; D = d; P = p; E = e; $('#tm').textContent = mm(E.good.seconds); const W = $('#wall'); D.forEach((s) => { const t = tile(s); t.onclick = () => open(s); W.append(t); io.observe(t) }); cmds(); lang(); disc(-1);
+Promise.all(['data.json', 'prints.json', 'ear.json', 'scenes.json', 'records.json'].map((f) => fetch(f).then((r) => r.json()))).then(([d, p, e, sc, re]) => {
+  SC = sc; D = d; P = p; E = e; RE = re; const W = $('#wall'); D.forEach((s) => { const t = tile(s); t.onclick = () => open(s); W.append(t); io.observe(t) }); cmds(); lang(); dress(true);
   $('#q').oninput = filter; $('#sc').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; $('#q').value = $('#q').value === b.dataset.q ? '' : b.dataset.q; filter() }; $('#fm').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; fam = fam === b.dataset.f ? '' : b.dataset.f; filter() };
-  $('#play').onclick = $('#disc').onclick = heroPlay; $$('.sw button').forEach((b) => b.onclick = () => { const was = cur && cur.src.includes('/_'), t = was ? au.currentTime : 0; stop(); mix = b.dataset.m; ear(); earPlay(t) }); $('#roll').onclick = (ev) => { const r = ev.currentTarget.getBoundingClientRect(), t = (ev.clientX - r.left) / r.width * E[mix].seconds; stop(); earPlay(t) };
-  let vis = true; new IntersectionObserver((x) => vis = x[0].isIntersecting).observe($('#hero')); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { let l = 0; (function k(n) { requestAnimationFrame(k); if (!vis || document.hidden || (cur && cur.src.includes('_good')) || n - l < 32) return; spin += Math.min(80, n - l) / 1000 * .05; l = n; disc(-1) })(0) }
+  $('#play').onclick = $('#disc').onclick = heroPlay; $('#next').onclick = () => { const on = cur; dress(); if (on) heroPlay() }; $$('.sw button').forEach((b) => b.onclick = () => { const was = cur && cur.src.includes('/_'), t = was ? au.currentTime : 0; stop(); mix = b.dataset.m; ear(); earPlay(t) }); $('#roll').onclick = (ev) => { const r = ev.currentTarget.getBoundingClientRect(), t = (ev.clientX - r.left) / r.width * E[mix].seconds; stop(); earPlay(t) };
+  let vis = true; new IntersectionObserver((x) => vis = x[0].isIntersecting).observe($('#hero')); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { let l = 0; (function k(n) { requestAnimationFrame(k); if (!vis || document.hidden || (cur && rec && cur.src === `clips/_${rec.id}.mp3`) || n - l < 32) return; spin += Math.min(80, n - l) / 1000 * .05; l = n; disc(-1) })(0) }
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { disc(-1); roll(); $$('.tile').forEach((t) => !t.hidden && $('canvas', t).width > 320 && tileDraw($('canvas', t), t._s)) }, 150) });
 });
 $('#lang').onclick = () => { L = zh() ? 'en' : 'zh-CN'; localStorage.setItem('lang', L); $('#q').value = ''; lang() }; $('#dlg').addEventListener('close', stop); $('#dlg').onclick = (e) => { if (e.target === $('#dlg')) $('#dlg').close() };

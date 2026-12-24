@@ -6,7 +6,7 @@
 <title>earshot：一箱真乐器，一只耳朵</title>
 <meta name="description" content="给听不见的模型用的真乐器录音、演奏器和听写工具。Real instruments and an ear for models that cannot hear.">
 <style>
-:root{--paper:#f2f3f0;--ink:#101215;--keys:#2338d6;--mallets:#f2a900;--plucked:#0a8457;--bowed:#cf1130;--winds:#0a93bd;--drums:#17191d;--rule:rgba(16,18,21,.16);--pad:clamp(18px,4.4vw,72px)}
+:root{--paper:#f2f3f0;--ink:#101215;--keys:#1b63c4;--mallets:#c98510;--plucked:#2c8a4a;--bowed:#c23a3a;--winds:#7d4bb0;--drums:#3b302a;--bg:#cf1130;--fg:#fff;--rule:rgba(16,18,21,.16);--pad:clamp(18px,4.4vw,72px)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.62 "Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -16,33 +16,34 @@ html[lang=en] .zh,html[lang=zh-CN] .en{display:none}
 nav{display:flex;gap:22px;align-items:center;padding:max(10px,env(safe-area-inset-top)) var(--pad) 10px;font-size:15px;font-weight:500}
 nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}nav .sp{flex:1}
 /* 首屏：一张唱片，圈上是真的声纹 */
-#hero{position:relative;min-height:calc(100svh - 54px);background:var(--bowed);color:#fff;overflow:hidden;display:grid;align-content:end;padding:0 var(--pad) clamp(26px,5vh,56px);touch-action:pan-y}
+#hero{position:relative;min-height:calc(100svh - 54px);background:var(--bg);color:var(--fg);overflow:hidden;display:grid;align-content:end;padding:0 var(--pad) clamp(26px,5vh,56px);touch-action:pan-y}
 #disc{position:absolute;left:50%;top:50%;width:max(150vmin,112vw);height:max(150vmin,112vw);transform:translate(-22%,-60%);cursor:pointer}
-#hero h1{position:relative;font-size:clamp(76px,20.5vw,330px);line-height:.8;letter-spacing:-.065em;margin-left:-.05em;pointer-events:none}
-#hero .sub{position:relative;pointer-events:none;font-size:clamp(20px,2.7vw,40px);line-height:1.34;font-weight:500;margin-top:.9em;max-width:19em}
-#play{position:relative;justify-self:start;margin-top:26px;display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);padding:13px 22px 13px 18px;font-weight:600;border-radius:0}
-#play:hover{background:var(--ink);color:#fff}#play svg{width:18px;height:18px;fill:currentColor}
+#hero h1{position:relative;font-size:clamp(76px,20.5vw,330px);line-height:.8;letter-spacing:-.065em;margin-left:-.05em;pointer-events:none;text-shadow:0.035em 0.000em 0 var(--bg),0.033em 0.011em 0 var(--bg),0.028em 0.021em 0 var(--bg),0.021em 0.028em 0 var(--bg),0.011em 0.033em 0 var(--bg),0.000em 0.035em 0 var(--bg),-0.011em 0.033em 0 var(--bg),-0.021em 0.028em 0 var(--bg),-0.028em 0.021em 0 var(--bg),-0.033em 0.011em 0 var(--bg),-0.035em 0.000em 0 var(--bg),-0.033em -0.011em 0 var(--bg),-0.028em -0.021em 0 var(--bg),-0.021em -0.028em 0 var(--bg),-0.011em -0.033em 0 var(--bg),-0.000em -0.035em 0 var(--bg),0.011em -0.033em 0 var(--bg),0.021em -0.028em 0 var(--bg),0.028em -0.021em 0 var(--bg),0.033em -0.011em 0 var(--bg)}
+#hero .sub{position:relative;pointer-events:none;font-size:clamp(20px,2.7vw,40px);line-height:1.34;font-weight:500;margin-top:.9em;max-width:19em;text-shadow:0.200em 0.000em 0 var(--bg),0.185em 0.077em 0 var(--bg),0.141em 0.141em 0 var(--bg),0.077em 0.185em 0 var(--bg),0.000em 0.200em 0 var(--bg),-0.077em 0.185em 0 var(--bg),-0.141em 0.141em 0 var(--bg),-0.185em 0.077em 0 var(--bg),-0.200em 0.000em 0 var(--bg),-0.185em -0.077em 0 var(--bg),-0.141em -0.141em 0 var(--bg),-0.077em -0.185em 0 var(--bg),-0.000em -0.200em 0 var(--bg),0.077em -0.185em 0 var(--bg),0.141em -0.141em 0 var(--bg),0.185em -0.077em 0 var(--bg),0.100em 0.000em 0 var(--bg),0.071em 0.071em 0 var(--bg),0.000em 0.100em 0 var(--bg),-0.071em 0.071em 0 var(--bg),-0.100em 0.000em 0 var(--bg),-0.071em -0.071em 0 var(--bg),-0.000em -0.100em 0 var(--bg),0.071em -0.071em 0 var(--bg)}
+#next{background:var(--bg)}
+#hero .go{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}#play{display:flex;align-items:center;gap:14px;background:var(--fg);color:var(--bg);padding:13px 22px 13px 18px;font-weight:600;border-radius:0}
+#next{padding:13px 20px;font-weight:600;border:2px solid var(--fg)}#play:hover,#next:hover{background:var(--ink);color:#fff;border-color:var(--ink)}#play svg{width:18px;height:18px;fill:currentColor}
 #play .t{font-variant-numeric:tabular-nums;font-weight:400;opacity:.7}
 section{padding:clamp(64px,11vw,150px) var(--pad) 0}
 h2{font-size:clamp(38px,7.4vw,112px);line-height:1.02;letter-spacing:-.035em}
 .lead{font-size:clamp(17px,1.7vw,23px);line-height:1.6;max-width:33em;margin-top:1.1em}
 /* 找乐器 */
 #ask{display:flex;align-items:baseline;gap:.3em;flex-wrap:wrap;font-size:clamp(24px,3.6vw,52px);font-weight:700;letter-spacing:-.02em;margin-top:1.3em;line-height:1.3}
-#ask input{font:inherit;letter-spacing:inherit;color:var(--bowed);background:none;border:0;border-bottom:4px solid var(--ink);border-radius:0;width:7.5em;max-width:100%;padding:0;outline-offset:6px}
+#ask input{font:inherit;letter-spacing:inherit;color:var(--bg-ink);background:none;border:0;border-bottom:4px solid var(--ink);border-radius:0;width:7.5em;max-width:100%;padding:0;outline-offset:6px}
 #ask input::placeholder{color:rgba(16,18,21,.28)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips button{padding:8px 14px;border:1.5px solid var(--ink);font-size:14.5px;font-weight:500;line-height:1.3}
 .chips button:hover,.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.chips.fam button{border-color:var(--c);color:var(--c)}.chips.fam button:hover,.chips.fam button[aria-pressed=true]{background:var(--c);color:#fff}
 #how{margin-top:30px;border-left:0;max-width:44em}#how b{font-size:clamp(20px,2vw,28px);letter-spacing:-.01em}#how p{font-size:clamp(17px,1.6vw,21px);line-height:1.65;margin-top:8px}
 #count{margin-top:22px;font-size:15px;font-variant-numeric:tabular-nums}
 #wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,17.5vw,268px),1fr));gap:clamp(6px,.8vw,12px);margin-top:18px}
-.tile{position:relative;aspect-ratio:5/7;background:var(--c);color:#fff;text-align:left;overflow:hidden;display:block;width:100%}
+.tile{position:relative;aspect-ratio:5/7;background:var(--c);color:var(--k);text-align:left;overflow:hidden;display:block;width:100%}
 .tile canvas{position:absolute;inset:0;width:100%;height:100%}.tile b{position:absolute;left:11px;top:9px;right:11px;font-size:clamp(17px,1.65vw,25px);line-height:1.16;letter-spacing:-.01em}
-.tile i{position:absolute;left:11px;right:11px;bottom:9px;font-style:normal;font-size:12px;line-height:1.35;font-weight:500;text-shadow:0 0 6px var(--c),0 0 6px var(--c)}
-.tile[data-f=mallets]{color:var(--ink)}.tile:hover{z-index:1;box-shadow:0 0 0 4px var(--ink)}
+.tile i{position:absolute;left:0;right:0;bottom:0;padding:6px 11px 9px;background:var(--c);font-style:normal;font-size:12px;line-height:1.35;font-weight:500;}
+.tile:hover{z-index:1;box-shadow:0 0 0 4px var(--ink)}
 /* 说明书 */
 dialog{border:0;padding:0;width:min(960px,100vw);max-width:100vw;max-height:100dvh;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:rgba(16,18,21,.62)}
-#card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}#card .tile{aspect-ratio:auto;min-height:520px;cursor:pointer}#card .tile:hover{box-shadow:none}#card .tile b{font-size:clamp(34px,4.6vw,58px);left:20px;top:16px}#card .tile i{font-size:15px;left:20px;bottom:16px}
+#card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}#card .tile{aspect-ratio:auto;min-height:520px;cursor:pointer}#card .tile:hover{box-shadow:none}#card .tile b{font-size:clamp(34px,4.6vw,58px);left:20px;top:16px}#card .tile i{font-size:15px;padding:8px 20px 16px}
 #info{padding:26px 28px 28px;display:grid;gap:18px;align-content:start}#info h3{font-size:22px;line-height:1.3}#info p{max-width:36em}
 #kb{display:flex;height:46px;position:relative;border:1.5px solid var(--ink)}#kb span{flex:1;position:relative}#kb span.on{background:var(--c)}#kb span.hole{background:repeating-linear-gradient(45deg,var(--c) 0 2px,transparent 2px 5px)}#kb span.black::after{content:'';position:absolute;inset:0 0 40%;background:var(--ink)}#kb span:not(.on):not(.hole).black::after{opacity:.22}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:15px}dt{opacity:.62}dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -66,10 +67,10 @@ footer{padding:clamp(70px,10vw,140px) var(--pad) 46px;font-size:14.5px}footer h3
 <header id="hero"><canvas id="disc" aria-hidden="true"></canvas>
 <h1>earshot</h1>
 <p class="sub"><span class="zh">一箱真乐器，一只耳朵。<br>给写得出音乐、却听不见的模型用。</span><span class="en">A crate of real instruments, and an ear. For models that can write music but cannot hear it.</span></p>
-<button id="play"><svg viewBox="0 0 18 18"><path id="pi" d="M3 1l13 8-13 8z"/></svg><span><span class="zh">放一段《下班遇雨》</span><span class="en">Play “Rain after work”</span></span><span class="t" id="tm">0:18</span></button></header>
+<div class="go"><button id="play"><svg viewBox="0 0 18 18"><path id="pi" d="M3 1l13 8-13 8z"/></svg><span><span id="rn"></span></span><span class="t" id="tm"></span></button><button id="next"><span class="zh">换一张</span><span class="en">Another record</span></button></div></header>
 <main>
 <section id="box"><h2><span class="zh">同一句话，<br><span class="n"></span> 种嗓子。</span><span class="en">One phrase,<br><span class="n"></span> voices.</span></h2>
-<p class="lead"><span class="zh">每件乐器都是真人录的音，来自愿意公开分享的作者。这里不存录音，只告诉你它在哪、怎么装、能弹到多高、哪几个键不准、什么场景用得上。点一张，听它说那句话。海报上的圈就是那几秒钟的声音：从里到外是从低到高，转一圈是从头到尾。</span><span class="en">Every instrument is a recording of the real thing, shared openly by its author. Nothing is stored here: this is where each one lives, how to install it, how high it goes, which keys are out of tune, and what scene it suits. Tap one to hear the phrase. The rings are those few seconds of sound: low notes inside, high notes outside, one sweep from start to end.</span></p>
+<p class="lead"><span class="zh">每件乐器都是真人录的音，来自愿意公开分享的作者。这里不存录音，只告诉你它在哪、怎么装、能弹到多高、哪几个键不准、什么场景用得上。点一张，听它说那句话。海报上的圈就是那几秒钟的声音：从里到外是从低到高，转过去是从头到尾。底色也是听出来的：一家一个色系，声音越低沉颜色越深，越尖越亮颜色越浅。</span><span class="en">Every instrument is a recording of the real thing, shared openly by its author. Nothing is stored here: this is where each one lives, how to install it, how high it goes, which keys are out of tune, and what scene it suits. Tap one to hear the phrase. The rings are those few seconds of sound: low notes inside, high notes outside, swept from start to end. The colour is measured too: each family has its own hue, dark for deep voices, pale for bright ones.</span></p>
 <div id="ask"><label for="q"><span class="zh">我要配的画面是</span><span class="en">My scene is</span></label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
 <div class="chips" id="sc"></div><div class="chips fam" id="fm"></div><div id="how" aria-live="polite" hidden><b></b><p></p></div><p id="count"></p><div id="wall"></div></section>
 <section id="ear"><h2><span class="zh">它替你听。</span><span class="en">It listens for you.</span></h2>
