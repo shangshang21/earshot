@@ -37,8 +37,7 @@ def transcribe(y, sr, onset=.45, frame=.28, shortest=.07, tol=11, *, with_frames
     F[quiet] = 0
     O[quiet] = 0
     # 有谱核对可复用同一次推理，保留模型原始起音，避免被下方的差分增强替代。
-    if with_frames:
-        evidence = y, F, O
+    raw_onsets = O
     d = np.min([np.concatenate([np.zeros((k, 88)), F])[k:] - np.concatenate([np.zeros((k, 88)), F])[:-k] for k in (1, 2)], axis=0).clip(0); d[:2] = 0; O = np.maximum(O, O.max() * d / max(d.max(), 1e-9))   # 忽然变响的地方也算起音
     P = np.zeros_like(O); q = argrelmax(O, axis=0); P[q] = O[q]; R = F.copy(); ev = []
     def wipe(a, b, f): R[a:b, max(0, f - 1):f + 2] = 0
@@ -66,7 +65,70 @@ def transcribe(y, sr, onset=.45, frame=.28, shortest=.07, tol=11, *, with_frames
     seconds = STEP / (FRAMES * RATE)
     events = sorted((float(a * seconds), min(duration, float(b * seconds)), int(f) + LOW, float(v))
                     for a, b, f, v in ev if a * seconds < duration)
-    return (events, evidence) if with_frames else events
+    events = _merge_releases(events, raw_onsets)
+    return (events, (y, F, raw_onsets)) if with_frames else events
+
+
+def _merge_releases(events, onsets):
+    """延音中的小幅起伏会被帧差分切成多段。保留模型直接识别出的连击。"""
+    merged = []
+    previous = {}
+    for start, end, pitch, velocity in events:
+        last = previous.get(pitch)
+        if last is not None and start - last[1] < .1:
+            frame = round(start * RATE * FRAMES / STEP)
+            local = onsets[max(0, frame - 3):frame + 4, pitch - LOW]
+            if local.max() < .5:
+                last[1] = max(end, last[1])
+                last[3] = max(velocity, last[3])
+                continue
+        current = [start, end, pitch, velocity]
+        merged.append(current)
+        previous[pitch] = current
+    return [tuple(event) for event in merged]
+
+
+def corroborate(evidence, attack, pitch, heard):
+    """独立复听的候选须与原混音中的局部起音、基频和延续相符。"""
+    y, frames, onsets = evidence
+    k = round(attack * RATE * FRAMES / STEP)
+    col = pitch - LOW
+    local = frames[max(0, k - 3):k + 14, col]
+    if len(local) < 7 or local.mean() < .14:
+        return False
+    if onsets[max(0, k - 5):k + 6, col].max() < .35:
+        return False
+
+    width, size = 4096, 8192
+    start = round(attack * RATE)
+    center = 440 * 2**((pitch - 69) / 12) * size / RATE
+    window = np.hanning(width)
+
+    def spectrum(offset):
+        segment = y[max(0, offset):offset + width]
+        return np.abs(np.fft.rfft(segment * window[:len(segment)], size))
+
+    def peak(spec, bin_at):
+        lo, hi = round(bin_at * .97), round(bin_at * 1.03)
+        if hi >= len(spec):
+            return 0.
+        return spec[lo:hi + 1].max()
+
+    first = spectrum(start)
+    fundamental = peak(first, center)
+    if fundamental < max(1e-6, .025 * first.max()):
+        return False
+    if start >= width and fundamental < 1.3 * peak(spectrum(start - width), center):
+        return False
+    for spec in (first, spectrum(start + 1800)):
+        shoulder = max(spec[round(center * .94)], spec[round(center * 1.06)])
+        if peak(spec, center) <= 1.5 * shoulder:
+            return False
+    # 低音的泛音会随低音一同起落，必须额外见到目标音的第二分量。
+    if any(a - .1 <= attack <= b and pitch - p in (12, 19, 24, 28, 31, 36)
+           for a, b, p, _ in heard):
+        return peak(first, 2 * center) >= .3 * fundamental
+    return True
 
 
 def verify_weak(evidence, t, pitch, duration):

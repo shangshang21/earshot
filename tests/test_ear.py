@@ -42,6 +42,51 @@ class TempoTests(unittest.TestCase):
 
 
 class ListeningTests(unittest.TestCase):
+    def test_merge_faint_release_but_keep_new_attack(self):
+        from earshot.transcribe import LOW, RATE, STEP, FRAMES, _merge_releases
+        onsets = np.zeros((100, 88))
+        events = [(0., .3, 60, .7), (.31, .55, 60, .4), (.58, .9, 60, .8)]
+        frame = round(.58 * RATE * FRAMES / STEP)
+        onsets[frame, 60 - LOW] = .8
+        self.assertEqual(_merge_releases(events, onsets), [(0., .55, 60, .7), events[2]])
+
+    def test_recheck_requires_pitch_growth_and_rejects_bass_overtone(self):
+        from earshot.transcribe import LOW, RATE, corroborate
+        t = np.arange(RATE) / RATE
+        tone = np.sin(2 * np.pi * 440 * t)
+        attack = tone.copy()
+        attack[:RATE // 2] = 0
+        frames = np.zeros((86, 88))
+        onsets = frames.copy()
+        frames[41:60, 69 - LOW] = .2
+        onsets[43, 69 - LOW] = .5
+        evidence = (attack, frames, onsets)
+        self.assertTrue(corroborate(evidence, .5, 69, []))
+        self.assertFalse(corroborate((tone, frames, onsets), .5, 69, []))
+        self.assertFalse(corroborate(evidence, .5, 69, [(.4, 1., 57, .8)]))
+        self.assertFalse(corroborate((attack, frames, onsets * 0), .5, 69, []))
+
+    @patch('earshot.transcribe.transcribe')
+    def test_filtered_hit_only_in_score_review(self, model):
+        from earshot.transcribe import LOW, RATE
+        y = np.sin(2 * np.pi * 440 * np.arange(RATE) / RATE)
+        y[:RATE // 2] = 0
+        x = np.repeat(np.column_stack([y, y]), 2, axis=0)
+        frames = np.zeros((86, 88))
+        onsets = frames.copy()
+        frames[41:60, 69 - LOW] = .2
+        onsets[43, 69 - LOW] = .5
+        model.return_value = [(.5, .8, 69, .36)]
+        report = {}
+        score = [[.5, 69, .3, 'keys'], [.5, 70, .3, 'keys']]
+        heard = []
+        ear._compare(report, x, heard, score, (y, frames, onsets))
+        self.assertEqual(report['heard'], {'keys': [1, 2]})
+        self.assertEqual(report['filtered_hits'], {'keys': 1})
+        self.assertEqual(report['stereo_hits'], {})
+        self.assertEqual(report['missed_notes'][0]['index'], 1)
+        self.assertEqual(heard, [])
+
     def test_bad_reference_rows(self):
         for row in (None, [0, 64], [-1, 64, 1, 'keys'], [0, 128, 1, 'keys'],
                     [0, 64.5, 1, 'keys'], [0, True, 1, 'keys'], [0, 64, float('nan'), 'keys'],
@@ -59,9 +104,9 @@ class ListeningTests(unittest.TestCase):
         report = {}
         ear._compare(report, signal, [], score)
         self.assertEqual(report['missed_notes'], [
-            dict(time=0, pitch=64, note='E4', part='keys', reason='unclear'),
-            dict(time=.3, pitch=65, note='F4', part='melody', reason='quiet'),
-            dict(time=1.2, pitch=67, note='G4', part='bass', reason='outside_audio'),
+            dict(index=0, time=0, pitch=64, note='E4', part='keys', reason='unclear'),
+            dict(index=1, time=.3, pitch=65, note='F4', part='melody', reason='quiet'),
+            dict(index=3, time=1.2, pitch=67, note='G4', part='bass', reason='outside_audio'),
         ])
 
     def test_weak_recheck_requires_audio_and_activation(self):

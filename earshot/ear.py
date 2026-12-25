@@ -95,7 +95,13 @@ def beats(x):
     if tempos[best] < 100:
         twice = np.argmin(np.abs(tempos - 2 * tempos[best]))
         accent = min(low2[twice], low4[twice]) - strength(1, bass_ac)[twice]
-        if support[twice] > .45 and score[twice] + 1.4 * accent > score[best]:
+        # 短段落的旋律起音可能很弱。低音在四拍反复、一拍间有重音差，
+        # 且半拍没有明显脉冲时，用低音的重复性补足整段的节奏证据。
+        if (low4[twice] > .25 and accent > .1 and strength(.5)[twice] < .1
+                and score[twice] > .65 * score[best]):
+            best = twice
+            support[twice] += .5 * (low2[twice] + low4[twice])
+        elif support[twice] > .45 and score[twice] + 1.4 * accent > score[best]:
             best = twice
     period = lag[best]
     # 动态规划找每一拍。速度用整段估计值，避免把拍间距量化到 10 毫秒。
@@ -130,8 +136,8 @@ def db(x, hop):
     return 20 * np.log10(np.sqrt(power) + 1e-6)
 
 
-def _check_score(x, heard, score):
-    """先核对单声道，再用立体声差分检查漏掉的音。原始听写和 MIDI 保持独立。"""
+def _check_score(x, heard, score, *, evidence=None, filtered=None):
+    """先核对单声道，再复听差分和高通混音。听写和 MIDI 保持独立。"""
     by_pitch = {}
     for a, b, p, _ in heard:
         by_pitch.setdefault(p, []).append((a, b))
@@ -154,20 +160,34 @@ def _check_score(x, heard, score):
         return hits, extra
     side = (x[:, 0] - x[:, 1]) * .5
     peak = np.abs(side).max()
+    from .transcribe import RATE, corroborate, transcribe
+
+    def recheck(signal, rate, counts, side_pass):
+        onsets = {}
+        for a, b, p, confidence in transcribe(signal, rate):
+            if b - a < .1 or confidence < .28:
+                continue
+            if side_pass and confidence >= .4:
+                onsets.setdefault(p, []).append(a)
+            elif evidence is not None and corroborate(evidence, a, p, heard):
+                onsets.setdefault(p, []).append(a)
+        for i in missing:
+            t, p, _, part = score[i]
+            # 只接纳时间吻合的起音，不凭延音补记。
+            if not hits[i] and any(-.10 < a - t < .18 for a in onsets.get(p, ())):
+                hits[i] = True
+                counts[part] = counts.get(part, 0) + 1
+
     # 双单声道或只有极弱的残差时，不把底噪归一化后再分析。
-    if peak < max(1e-5, .01 * np.abs(x).max()):
-        return hits, extra
-    from .transcribe import transcribe
-    onsets = {}
-    for a, b, p, confidence in transcribe(side / peak, SR):
-        if confidence >= .4 and b - a >= .1:
-            onsets.setdefault(p, []).append(a)
-    for i in missing:
-        t, p, _, part = score[i]
-        # 差分会放大混响。只接纳时间吻合的起音，不凭延音补记。
-        if any(-.10 < a - t < .18 for a in onsets.get(p, ())):
-            hits[i] = True
-            extra[part] = extra.get(part, 0) + 1
+    if peak >= max(1e-5, .01 * np.abs(x).max()):
+        recheck(side / peak, SR, extra, True)
+    if evidence is not None and filtered is not None and any(not hits[i] for i in missing):
+        # 弱和声音符容易被持续的低音压住。用同一段混音去掉低频，再独立听一次。
+        y = evidence[0]
+        high = sosfilt(butter(3, 125, 'high', fs=RATE, output='sos'), y)
+        level = np.abs(high).max()
+        if level >= .01:
+            recheck(high / level, RATE, filtered, False)
     return hits, extra
 
 
@@ -176,7 +196,7 @@ def _diagnose(x, score, hit, evidence):
     from .transcribe import verify_weak
     missed = []
     peak = np.abs(x).max()
-    for found, (t, p, duration, part) in zip(hit, score):
+    for index, (found, (t, p, duration, part)) in enumerate(zip(hit, score)):
         if found or part.endswith('*'):
             continue
         if t >= len(x) / SR:
@@ -193,7 +213,7 @@ def _diagnose(x, score, hit, evidence):
                 reason = 'unison'
             else:
                 reason = 'unclear'
-        missed.append(dict(time=t, pitch=p, note=name(p), part=part, reason=reason))
+        missed.append(dict(index=index, time=t, pitch=p, note=name(p), part=part, reason=reason))
     return missed
 
 
@@ -207,8 +227,10 @@ _ADVICE = {
 
 
 def _compare(R, x, H, S, evidence=None):
-    hit, extra = _check_score(x, H, S)
+    filtered = {}
+    hit, extra = _check_score(x, H, S, evidence=evidence, filtered=filtered)
     R['stereo_hits'] = extra
+    R['filtered_hits'] = filtered
     R['heard'] = {}
     for found, (_, _, _, part) in zip(hit, S):
         counts = R['heard'].setdefault(part, [0, 0])
@@ -295,6 +317,8 @@ def report(R, chords_per_line=8):
     if 'heard' in R: o += [f'  {k[:-1]}：写了 {n} 个。敲打没有固定音高，听写认不出来，别为这个加音量 / unpitched, not counted' if k.endswith('*') else f'  {k}：写了 {n} 个，听见 {h} 个（{100 * h // max(1, n)}%）' for k, (h, n) in R['heard'].items()]
     if R.get('stereo_hits'):
         o.append('  其中仅立体声差分复听检出 / stereo only: ' + '，'.join(f'{k} {v}' for k, v in R['stereo_hits'].items()))
+    if R.get('filtered_hits'):
+        o.append('  其中高通复听检出 / high-pass review: ' + '，'.join(f'{k} {v}' for k, v in R['filtered_hits'].items()))
     missed = R.get('missed_notes', [])
     if missed:
         o.append(f'未检出 {len(missed)} 个音 / missed notes')
