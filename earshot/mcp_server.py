@@ -8,6 +8,7 @@ import anyio
 try: from mcp.server.mcpserver import Image, MCPServer as Server; from mcp.server.mcpserver.exceptions import ToolError            # mcp 2.x
 except ImportError: from mcp.server.fastmcp import FastMCP as Server, Image; from mcp.server.fastmcp.exceptions import ToolError    # mcp 1.x
 from . import crate
+from .validation import validate
 OUT = Path(os.environ.get('EARSHOT_OUT', '~/Music/earshot')).expanduser()
 MAX_SECONDS = float(os.environ.get('EARSHOT_MAX_SECONDS', '600'))
 if not math.isfinite(MAX_SECONDS) or MAX_SECONDS <= 0:
@@ -123,14 +124,14 @@ async def play(score: dict, name: str = 'piece', open_player: bool = False) -> l
     Score: {"bpm": 76, "swing": 0.5, "room": 1.5, "parts": {"tune": {"instrument": "sax-alto", "role": "lead", "db": 0, "pan": 0, "reverb": 0.3, "notes": [[0, "B4", 1.5, 0.7], [1.5, "D5", 0.5, 0.6]]}, "keys": {"instrument": "rhodes", "db": -6, "pedal": [[0, 4]], "notes": [[0, ["G3", "B3", "D4"], 4, 0.45]]}}}
     Each note is [beat, pitch, length in beats, velocity 0-1]; pitch is what should sound ("F#4" or MIDI 66), a list of pitches is a chord. role "lead" adds scoops, slurs and late vibrato (wind, brass, bowed); "melody" for plucked and struck tunes. db is loudness by ear relative to the lead. Optional per part: tone (low-pass Hz), roll, scoop, vibrato, cc.
     open_player opens the result in the person's default player; use it only if they want to hear it now."""
+    ids = validate(score, allow_sfz=False, max_seconds=MAX_SECONDS)
+    N, L = need(ids)
+    if L:
+        raise ToolError(f"还缺乐器 / not installed: {', '.join(L)} (about {sum(N.values()):.0f} MB). Ask the person, then use download.")
     w = await warming()
     if w: return w
     def work():
-        from .score import perform, validate
-        ids = validate(score, allow_sfz=False, max_seconds=MAX_SECONDS)
-        N, L = need(ids)
-        if L:
-            raise ToolError(f"还缺乐器 / not installed: {', '.join(L)} (about {sum(N.values()):.0f} MB). Ask the person, then use download.")
+        from .score import perform
         with _output(name, ('.notes.json', '.json', '.png', '.wav')) as stem:
             wav = stem.with_suffix('.wav')
             perform(score, wav, log=lambda *_: None)

@@ -98,7 +98,7 @@ class ScoreTests(unittest.TestCase):
         s['parts']['other'] = {'instrument': 'piano', 'notes': [[1, 62, 2]]}
         x = np.zeros((5 * 44100, 2))
         x[500:1000] = .1
-        with patch.object(crate, 'get') as get, patch.object(crate, 'path', return_value='mock.sfz'), \
+        with patch.object(crate, 'get') as get, patch('earshot.band.path', return_value='mock.sfz'), \
                 patch.object(Band, 'render', return_value=x) as render:
             with self.assertRaisesRegex(ValueError, 'missing'):
                 perform(s, part='absent', download=True)

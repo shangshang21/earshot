@@ -68,18 +68,18 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual({'play', 'hear', 'scene', 'find_instruments', 'instrument', 'download'},
                                      {tool.name for tool in tools.tools})
                     errors = [
-                        ('download', {'ids': []}),
-                        ('download', {'ids': ['kalimba'], 'approved_mb': -1}),
-                        ('instrument', {'id': 'absent'}),
-                        ('play', {'score': {**score, 'bpm': 0}}),
-                        ('play', {'score': {**score, 'seconds': 900}}),
-                        ('hear', {'audio': str(Path(folder) / 'missing.wav')}),
+                        ('download', {'ids': []}, 'select at least one'),
+                        ('download', {'ids': ['kalimba'], 'approved_mb': -1}, 'approved_mb'),
+                        ('instrument', {'id': 'absent'}, 'absent'),
+                        ('play', {'score': {**score, 'bpm': 0}}, 'bpm'),
+                        ('play', {'score': {**score, 'seconds': 900}}, 'seconds'),
+                        ('hear', {'audio': str(Path(folder) / 'missing.wav')}, 'missing.wav'),
                     ]
-                    for name, args in errors:
+                    for name, args, detail in errors:
                         with self.subTest(name=name, args=args):
                             result = await client.call_tool(name, args)
                             self.assertTrue(result.model_dump(by_alias=True).get('isError'))
-                            self.assertTrue(result.content[0].text)
+                            self.assertIn(detail, result.content[0].text)
                     self.assertFalse(list(Path(folder).iterdir()))
                     info = await client.call_tool('instrument', {'id': 'kalimba'})
                     self.assertIn('kalimba', info.content[0].text)
@@ -87,6 +87,11 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                         result = await client.call_tool('play', {'name': 'test', 'score': score})
                         self.assertTrue(result.model_dump(by_alias=True).get('isError'))
                         self.assertIn('kalimba', result.content[0].text)
+                        clip = Path(__file__).resolve().parents[1] / 'docs' / 'clips' / 'kalimba.mp3'
+                        result = await client.call_tool('hear', {'audio': str(clip)})
+                        self.assertFalse(result.model_dump(by_alias=True).get('isError'), str(result.content[0])[:200])
+                        self.assertIn(clip.name, result.content[0].text)
+                        self.assertEqual(result.content[1].type, 'image')
                         return
                     played = await client.call_tool('play', {'name': 'test', 'score': score})
                     self.assertFalse(played.model_dump(by_alias=True).get("isError"), str(played.content[0])[:200])

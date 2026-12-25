@@ -6,27 +6,11 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import butter, fftconvolve, sosfilt
 from .crate import path, shelf
-SR = 44100; BLK = 64
-_N = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}
-def pitch(p):
-    """'F#4' → 66；'Bb3' → 58；数字原样。"""
-    if isinstance(p, str):
-        m = re.fullmatch(r'([A-Ga-g])([#b]?)(-?[0-9])', p)
-        if m:
-            p = _N[m[1].upper()] + (m[2] == '#') - (m[2] == 'b') + 12 * (int(m[3]) + 1)
-    if isinstance(p, (bool, np.bool_)) or not isinstance(p, (int, float, np.integer, np.floating)) or not 0 <= p <= 127 or int(p) != p:
-        raise ValueError(f'音高须为 F#4、Bb3 或 MIDI 0–127 / invalid pitch: {p!r}')
-    return int(p)
+from .validation import SR, pitch, playable
+
+BLK = 64
 
 
-def playable(p, info, name):
-    key = pitch(p)
-    r = info.get('range')
-    silent = info.get('silent_keys', ())
-    if r and (not r[0] <= key <= r[1] or key in silent):
-        missing = f'，其中 {silent} 没有录音' if silent else ''
-        raise ValueError(f'{name}：{key} 弹不出来，能弹 {r[0]}–{r[1]}{missing} / not playable')
-    return key
 def _bend(f, deep=3):
     """从 .sfz（和它引用的文件）里读弯音范围，没写就是 200 音分。"""
     try: t = Path(f).read_text(encoding='utf-8', errors='replace')

@@ -70,7 +70,7 @@ def _run_command(A):
         print(json.dumps(shelf()[A.id], ensure_ascii=False, indent=1))
     elif A.c == 'get': get(*A.ids)
     elif A.c == 'check':
-        from .score import validate
+        from .validation import validate
         ids = validate(A.score)
         print('谱子通过 / score OK: ' + (', '.join(ids) or 'SFZ'))
     elif A.c == 'play':
