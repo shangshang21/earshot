@@ -7,11 +7,11 @@ One JSON file. Time in beats, pitch as heard (`"F#4"` or MIDI 66), velocity 0–
 {
   "bpm": 76, "swing": 0.6, "room": 1.8,
   "parts": {
-    "名字随便起": {
-      "instrument": "sax-alto",
-      "role": "lead",
+    "tune": {
+      "instrument": "kalimba",
+      "role": "melody",
       "db": 0, "pan": 0, "reverb": 0.4,
-      "notes": [[0, "B4", 1.5, 0.7], [1.5, "D5", 0.5, 0.6]]
+      "notes": [[0, "C4", 1.5, 0.7], [1.5, "E4", 0.5, 0.6]]
     }
   }
 }
@@ -19,20 +19,27 @@ One JSON file. Time in beats, pitch as heard (`"F#4"` or MIDI 66), velocity 0–
 
 | 字段 field | 意思 meaning |
 |---|---|
-| `bpm` | 每分钟几拍 tempo |
-| `swing` | 半拍落在哪：0.5 是平的，0.6 微微晃，0.67 是三连音摇摆。position of the off-beat |
-| `room` | 屋子多大，秒 reverb time in seconds |
-| `seconds` | 总长，可省 total length, optional |
-| `instrument` | 目录里的 id，或一个 .sfz 路径 catalogue id or path to an .sfz |
+| `bpm` | 每分钟几拍，须大于 0 positive tempo |
+| `swing` | 半拍落在哪，0 到 1 之间。0.5 是平的，0.6 微微晃，0.67 是三连音摇摆。position of the off-beat, strictly between 0 and 1 |
+| `room` | 混响时间，0.001 到 30 秒，0 关闭 reverb time in seconds, 0 disables it |
+| `seconds` | 可省，至少到最后一个音结束 optional length through the last note |
+| `seed` | 随机种子，非负整数 non-negative integer |
+| `instrument` | 目录里的 id。CLI 和 Python 也能用本地 .sfz 路径 catalogue id or local .sfz path in CLI and Python |
 | `role` | `lead`：吹的、拉的主旋律，自动加滑音、连奏、晚来的颤音，逐音推平音量。`melody`：弹的、敲的主旋律。其他随便写，听写报告按它分组。 |
-| `db` | 按人耳算的音量，主旋律写 0 loudness relative to the lead, A-weighted |
+| `db` | 按人耳算的音量，主旋律写 0，范围 −300 到 300 loudness relative to the lead, A-weighted |
 | `pan` | −1 左，1 右 |
 | `reverb` | 送多少到屋子里 0 到 1 reverb send |
-| `tone` | 压暗：多少赫兹以上收掉，如 `3000`；刺耳的管乐用 low-pass in Hz for harsh winds |
+| `tone` | 低通截止频率，如 `3000`，须低于 22050 Hz low-pass below 22050 Hz |
 | `pedal` | `[[踩下的拍, 抬起的拍], …]` sustain pedal |
 | `roll` | 和弦里手指前后差几秒 chord spread in seconds |
 | `scoop` `vibrato` | 只对 `lead`：上滑和颤音的深度，单位音分 cents |
-| `cc` | 开头拧好的旋钮 `{"21": 60}` initial controllers |
-| `notes` | `[拍, 音高, 拍长, 轻重]`；音高写成数组就是和弦 pitch list = chord |
+| `cc` | 开头拧好的旋钮 `{"21": 60}`，编号和值均为 0–127 的整数 initial controllers, integers 0–127 |
+| `notes` | `[拍, 音高, 拍长, 轻重]`，轻重默认 0.7。音高写成数组就是和弦，`lead` 只写单音。Velocity defaults to 0.7. Pitch lists form chords except in `lead` parts |
 
 鼓的键位看 `earshot info brush-kit`。For drum keys see `earshot info <id>`.
+
+把上面的谱子存成 `score.json`，先用 `earshot check score.json` 离线检查，再用 `earshot play score.json --get -o out.wav` 演奏。拍从 0 开始，拍长须大于 0。允许单个声部留空，全谱至少要有一个音。报错中的 `parts.tune.notes[2][1]` 指 `tune` 声部第三个音的音高。
+
+Save the example as `score.json`, run `earshot check score.json` offline, then `earshot play score.json --get -o out.wav`. Beats start at 0 and durations must be positive. Parts may be empty as long as the score contains a note. An error at `parts.tune.notes[2][1]` points to the pitch of the third note in `tune`.
+
+`--part` 后面写声部名，如 `--part tune`。独奏保留整谱时间轴，`--get` 只下载该声部的乐器。Use `--part tune` to solo a named part on the original timeline. With `--get`, only its instrument is downloaded.

@@ -10,8 +10,23 @@ SR = 44100; BLK = 64
 _N = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}
 def pitch(p):
     """'F#4' → 66；'Bb3' → 58；数字原样。"""
-    if not isinstance(p, str): return int(p)
-    m = re.match(r'([A-Ga-g])([#b]?)(-?\d)$', p); return _N[m[1].upper()] + (m[2] == '#') - (m[2] == 'b') + 12 * (int(m[3]) + 1)
+    if isinstance(p, str):
+        m = re.fullmatch(r'([A-Ga-g])([#b]?)(-?[0-9])', p)
+        if m:
+            p = _N[m[1].upper()] + (m[2] == '#') - (m[2] == 'b') + 12 * (int(m[3]) + 1)
+    if isinstance(p, (bool, np.bool_)) or not isinstance(p, (int, float, np.integer, np.floating)) or not 0 <= p <= 127 or int(p) != p:
+        raise ValueError(f'音高须为 F#4、Bb3 或 MIDI 0–127 / invalid pitch: {p!r}')
+    return int(p)
+
+
+def playable(p, info, name):
+    key = pitch(p)
+    r = info.get('range')
+    silent = info.get('silent_keys', ())
+    if r and (not r[0] <= key <= r[1] or key in silent):
+        missing = f'，其中 {silent} 没有录音' if silent else ''
+        raise ValueError(f'{name}：{key} 弹不出来，能弹 {r[0]}–{r[1]}{missing} / not playable')
+    return key
 def _bend(f, deep=3):
     """从 .sfz（和它引用的文件）里读弯音范围，没写就是 200 音分。"""
     try: t = Path(f).read_text(encoding='utf-8', errors='replace')
@@ -30,9 +45,9 @@ class Band:
         f = instrument if instrument.endswith('.sfz') else path(instrument); info = {} if instrument.endswith('.sfz') else shelf()[instrument]
         s.src[name] = (f, voices, list(cc), info); s.ev[name] = []; s.span[name] = info.get('bend') or _bend(f)
     def note(s, name, t, p, d, v=.7, human=.005, part=None, early=0.):
-        p = pitch(p); info = s.src[name][3]; t = max(0., t + s.rng.normal(0, human)); k = p + info.get('shift', 0); s.score.append([round(t, 3), p, round(d, 3), part or name])
-        r = info.get('range')
-        if r and (not r[0] <= p <= r[1] or p in info.get('silent_keys', ())): raise ValueError(f'{name}：{p} 弹不出来，能弹 {r[0]}–{r[1]}' + (f"，其中 {info['silent_keys']} 没有录音" if info.get('silent_keys') else '') + ' / not playable')
+        info = s.src[name][3]
+        p = playable(p, info, name)
+        t = max(0., t + s.rng.normal(0, human)); k = p + info.get('shift', 0); s.score.append([round(t, 3), p, round(d, 3), part or name])
         s.ev[name] += [(max(0., t - early), 1, k, int(np.clip(round(v * 127), 1, 127))), (t + d - early, 0, k, 0)]        # 谱子上记的是听见的时刻，不是按下的时刻
     def chord(s, name, t, ps, d, v=.45, roll=.012, part='chord'):
         """和弦：手指不是同时落下的，最上面那个音稍微亮一点。"""
@@ -86,7 +101,10 @@ def ride(x, notes, span=18, lag=.02):
     for t, p, d, v in notes: a, b = int((t + lag + .03) * SR), int((t + lag + max(.09, d * .8)) * SR); G.append(20 * np.log10(np.sqrt((y[a:b]**2).mean()) + 1e-9))
     m = np.median([r - span * n[3] for r, n in zip(G, notes)])
     for r, (t, p, d, v) in zip(G, notes): g[int((t + lag) * SR / 100):int((t + lag + d) * SR / 100)] = np.clip(m + span * v - r, -12, 12)
-    i = np.arange(len(g)); ok = ~np.isnan(g); g = gaussian_filter1d(np.interp(i, i[ok], g[ok]), SR / 100 * .012); return x * 10**(np.interp(np.arange(len(x)) / 100, i, g) / 20)[:, None]
+    i = np.arange(len(g)); ok = ~np.isnan(g)
+    if not ok.any():
+        return x
+    g = gaussian_filter1d(np.interp(i, i[ok], g[ok]), SR / 100 * .012); return x * 10**(np.interp(np.arange(len(x)) / 100, i, g) / 20)[:, None]
 def room(x, seconds=1.5, tone=5500, seed=7):
     """一间屋子的回声，只回湿的那一份，自己按比例加回去。"""
     n = int(seconds * 2.6 * SR); t = np.arange(n) / SR; ir = np.random.default_rng(seed).normal(0, 1, (n, 2)) * (np.exp(-t / (seconds * .42)) * np.clip(t / .01, 0, 1))[:, None]
@@ -95,12 +113,17 @@ def lufs(x):
     """BS.1770 的综合响度。"""
     y = sosfilt(np.array([[1.53084, -2.65098, 1.16907, 1, -1.66365, .71260]]), x, axis=0); y = sosfilt(np.array([[1, -2, 1, 1, -1.98917, .98920]]), y, axis=0)
     h = int(.1 * SR); p = (y[:len(y) // h * h].reshape(-1, h, 2)**2).mean(1).sum(1); p = np.convolve(p, np.ones(4) / 4, 'valid'); L = -.691 + 10 * np.log10(p + 1e-12); k = L > -70
+    if not k.any():
+        return -np.inf
     k &= L > -.691 + 10 * np.log10(p[k].mean() + 1e-12) - 10; return float(-.691 + 10 * np.log10(p[k].mean()))
 def master(x, target=-16.5, ceiling=.89):
     """只做两件事：抬到手机上正常听的响度，冒尖的地方轻轻按住。不压缩，不加失真——那等于拿砂纸蹭真琴。"""
     x = sosfilt(butter(1, 30, 'high', fs=SR, output='sos'), x, axis=0)
     for _ in range(2):
-        x = x * 10**((target - lufs(x)) / 20); h = 64; n = len(x) // h + 1; e = np.abs(np.pad(x, ((0, n * h - len(x)), (0, 0)))).reshape(n, h, 2).max((1, 2)); g = np.minimum(1, ceiling / np.maximum(e, 1e-9)); w = 12
+        volume = lufs(x)
+        if not np.isfinite(volume):
+            raise ValueError('演奏无声或音频异常，请检查音色和音量 / silent or invalid render')
+        x = x * 10**((target - volume) / 20); h = 64; n = len(x) // h + 1; e = np.abs(np.pad(x, ((0, n * h - len(x)), (0, 0)))).reshape(n, h, 2).max((1, 2)); g = np.minimum(1, ceiling / np.maximum(e, 1e-9)); w = 12
         g = np.lib.stride_tricks.sliding_window_view(np.pad(g, w, constant_values=1), 2 * w + 1).min(1); g = np.minimum(gaussian_filter1d(g, 5), g + .02); x = np.clip(x * np.interp(np.arange(len(x)), np.arange(n) * h + h / 2, g)[:, None], -ceiling, ceiling)
     return x
 def write(f, x):

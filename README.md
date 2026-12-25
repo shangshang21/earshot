@@ -7,7 +7,7 @@
 网页上能一件件点开听：
 https://shangshang21.github.io/earshot/
 
-[English](README.en.md) · [给模型看的说明](AGENTS.md) · [谱子怎么写](docs/SCORE.md)
+[English](README.en.md) · [给模型看的说明](AGENTS.md) · [谱子怎么写](docs/SCORE.md) · [验收与评测](tests/README.md)
 
 ## 它解决什么
 
@@ -27,15 +27,17 @@ https://shangshang21.github.io/earshot/
 git clone https://github.com/shangshang21/earshot && cd earshot && pip install .
 ```
 
-2. 弹一份谱子，缺的乐器自动去原作者那里下载
+2. 先用仓库里的录音听一次，再验谱。两步都不用下载乐器
+
+```bash
+earshot hear docs/clips/kalimba.mp3 --png roll.png
+earshot check examples/rain-after-work.json
+```
+
+3. 弹完再听。下载要用 Git，这份谱子首次需要约 2.4 GB 的录音。想先试小一点的乐器，可以直接用 [卡林巴谱例](docs/SCORE.md)（约 21 MB）
 
 ```bash
 earshot play examples/rain-after-work.json --get -o rain.wav
-```
-
-3. 听一遍，看看写下去的音听不听得见
-
-```bash
 earshot hear rain.wav --against rain.notes.json --png rain.png
 ```
 
@@ -43,7 +45,9 @@ earshot hear rain.wav --against rain.notes.json --png rain.png
 
 灰条是左右声道合并后听写出的音。圈是谱子上有固定音高的音，绿的检出了，红的没检出。
 
-带 `--against` 核对时，如果还有漏音，会用左右声道的差值再听一次。报告里的 `heard` 已包含补检的音，`stereo_hits` 单独列出其中有多少来自复听。只在差分里检出的音，用单声道播放仍可能听不清。复听不会改写 `notes`、MIDI 或手机喇叭的评分。
+带 `--against` 核对时，`heard` 包含立体声差分复听（`stereo_hits`）和弱音复核（`weak_hits`）的补检结果。只在差分里检出的音，用单声道播放仍可能听不清。`notes` 和 MIDI 保留单声道听写结果。
+
+报告列出漏音的时间、音高和声部。用 `earshot play examples/rain-after-work.json --part tune -o tune.wav` 独奏旋律，按原时间轴和混音对照。独奏会重新归一化响度，混音里的可听性看原报告。
 
 MCP 的 `play` 把原谱 BPM 和音频估速分开显示。拍子不够明确时，`tempo` 返回 `null`，和弦按约两秒一格显示。
 
@@ -55,7 +59,7 @@ MCP 的 `play` 把原谱 BPM 和音频估速分开显示。拍子不够明确时
 
 要先装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 [git](https://git-scm.com)。
 
-1. 在终端里先跑一次，把依赖下好、热好，免得软件第一次用等太久。看到“好了”就行
+1. 在终端里跑一次，检查 Git、ffmpeg、演奏器、听写模型和目录权限。输出 `ready` 表示检查通过
 
 ```bash
 uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot mcp --check
@@ -89,7 +93,9 @@ claude mcp add earshot -- uvx --from "earshot[mcp] @ git+https://github.com/shan
 | `play` | 弹，弹完自动听一遍，回来一份报告和一张图 |
 | `hear` | 听电脑里任何一段音频或视频 |
 
-弹出来的文件在“音乐”文件夹的 `earshot` 里，想换地方就设 `EARSHOT_OUT`。
+样本默认放在 `~/.earshot/samples`，可以设 `EARSHOT_HOME`。MCP 输出默认放在 `~/Music/earshot`，可以设 `EARSHOT_OUT`。同名演奏会自动加编号，保留之前的 WAV、谱子、音符表和图。MCP 每次演奏默认最多 600 秒，用 `EARSHOT_MAX_SECONDS` 调整。
+
+在仓库里用 `pip install ".[mcp]"` 安装后，运行 `python -m unittest discover -s tests -v` 验收。测试不下载乐器，装有钢琴和卡林巴时会额外跑真实演奏和听写。
 
 ## 网页上的颜色是什么意思
 

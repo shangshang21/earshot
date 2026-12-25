@@ -6,7 +6,7 @@ A crate of real instruments, and an ear. For models that can write music but can
 
 Hear every instrument: https://shangshang21.github.io/earshot/
 
-[中文](README.md) · [Notes for models](AGENTS.md) · [Score format](docs/SCORE.md)
+[中文](README.md) · [Notes for models](AGENTS.md) · [Score format](docs/SCORE.md) · [Tests and evaluation](tests/README.md)
 
 ## What it does
 
@@ -20,25 +20,33 @@ Language models can write a score. Asked to make it sound, most stack sine waves
 
 ## Start
 
+Use Python 3.10 or newer and Git.
+
 ```bash
 git clone https://github.com/shangshang21/earshot && cd earshot && pip install .
 ```
 
+Try a bundled clip and check the score without downloading instruments.
+
+```bash
+earshot hear docs/clips/kalimba.mp3 --png roll.png
+earshot check examples/rain-after-work.json
+```
+
+Play and check the result. The first run of this example downloads about 2.4 GB of samples. For a smaller start, try the [kalimba score](docs/SCORE.md) (about 21 MB).
+
 ```bash
 earshot play examples/rain-after-work.json --get -o rain.wav
-```
-
-```bash
 earshot hear rain.wav --against rain.notes.json --png rain.png
 ```
-
-Python 3.10 or newer. `--get` downloads missing instruments from their original authors.
 
 ![What the ear hears](docs/roll.png)
 
 Grey bars show the mono transcription. Circles mark pitched notes in the score. Green means detected and red means missed.
 
-With `--against`, Earshot checks missed notes again using the difference between the stereo channels. The `heard` totals include these extra matches. The `stereo_hits` field breaks them out by part. They may still be hard to hear in mono. The second pass leaves `notes`, MIDI and the phone estimate unchanged.
+With `--against`, the `heard` totals include matches from the stereo difference (`stereo_hits`) and weak-note checks (`weak_hits`). Stereo-only matches may be hard to hear in mono. The `notes` list and MIDI retain the mono transcription.
+
+The report lists missed notes by time, pitch and part. Use `earshot play examples/rain-after-work.json --part tune -o tune.wav` to solo the melody on the original timeline. A solo gets its own loudness adjustment. Use the original report to judge audibility in the mix.
 
 MCP `play` shows the score BPM separately from the audio estimate. When the pulse is unclear, `tempo` is `null` and chords are grouped in roughly two-second intervals.
 
@@ -46,7 +54,7 @@ MCP `play` shows the score BPM separately from the audio estimate. When the puls
 
 Models with a shell do not need this. For chat windows without one, this adds six tools: `find_instruments`, `scene`, `instrument`, `download`, `play`, `hear`. `play` listens to its own result and returns a report and a picture. `download` states the size and fetches nothing until you agree.
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and [git](https://git-scm.com). Run this once first so the app does not time out while dependencies download and load. Wait for `ready`:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Git](https://git-scm.com). Run this once to check Git, ffmpeg, playback, model inference and directory permissions. Look for `ready`.
 
 ```bash
 uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot mcp --check
@@ -71,7 +79,9 @@ Claude Code:
 claude mcp add earshot -- uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot mcp
 ```
 
-If the app cannot find `uvx`, use its full path (`which uvx`). Files land in `~/Music/earshot`; set `EARSHOT_OUT` to change that.
+If the app cannot find `uvx`, use its full path (`which uvx`). Set `EARSHOT_HOME` to move samples from `~/.earshot/samples` and `EARSHOT_OUT` to move MCP output from `~/Music/earshot`. Repeated names get a number so the WAV, score, note list and picture stay together. MCP limits each performance to 600 seconds by default. Set `EARSHOT_MAX_SECONDS` to adjust it.
+
+To check the local installation, run `pip install ".[mcp]"` and `python -m unittest discover -s tests -v` from the repository. Tests never download instruments. Installed piano and kalimba samples enable additional playback and listening checks.
 
 ## Scenes
 
