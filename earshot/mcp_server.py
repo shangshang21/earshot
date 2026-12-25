@@ -168,9 +168,11 @@ def _warm():                                         # 演奏和听音的大包�
     except (Exception, SystemExit): pass
 WARM = threading.Thread(target=_warm, daemon=True)
 def run():
-    # Windows 的 NumPy 原生扩展在后台线程导入时可能卡住，先在主线程加载。
+    # Windows 的 NumPy、SciPy 原生扩展在后台线程导入时可能卡住。
     if sys.platform == 'win32':
-        import numpy
-    WARM.start()
+        _warm()
+        import onnxruntime, pysfizz
+    else:
+        WARM.start()
     mcp.run()
 if __name__ == '__main__': run()
