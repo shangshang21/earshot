@@ -59,6 +59,10 @@ async def download(ids: list[str], approved_mb: float = 0) -> str:
     if job.get('error'): return f"没下成 / failed: {job['error']}\nCall again to retry."
     if not job['done']: return f"还在下，已经 {time.time() - job['start']:.0f} 秒，约 {mb:.0f} MB。过一会儿用同样的参数再问一次。\nStill downloading. Call again with the same arguments."
     JOBS.pop(key, None); return '\n'.join(job['log'])
+async def warming():                                 # 加载没完就先回一句，别让聊天软件干等到超时；也免得两个线程抢着加载同一批包
+    t = time.time()
+    while WARM.is_alive() and time.time() - t < WAIT: await anyio.sleep(.2)
+    return ['还在加载演奏和听音要用的包，刚装好时会慢。用同样的参数再叫一次。\nStill loading libraries (slow right after install). Call again with the same arguments.'] if WARM.is_alive() else None
 def _hear(audio, against=None, stem=None):
     from . import ear
     png = str((stem or OUT / Path(audio).stem).with_suffix('.png')); Path(png).parent.mkdir(parents=True, exist_ok=True); return ear.report(ear.listen(str(audio), against, png)), png
@@ -73,6 +77,8 @@ async def play(score: dict, name: str = 'piece', open_player: bool = False) -> l
     open_player opens the result in the person's default player; use it only if they want to hear it now."""
     ids = list(dict.fromkeys(p['instrument'] for p in score['parts'].values())); check(ids); N, L = need(ids)
     if L: return [f"还缺乐器 / not installed: {', '.join(L)} (about {sum(N.values()):.0f} MB). Ask the person, then use download."]
+    w = await warming()
+    if w: return w
     f = OUT / (re.sub(r'[\\/:*?"<>|.\s]+', '-', name).strip('-')[:80] or 'piece'); k = 1; g = f
     while g.with_suffix('.wav').exists(): k += 1; g = f.with_name(f'{f.name}-{k}')
     g = g.with_suffix('.wav'); OUT.mkdir(parents=True, exist_ok=True)
@@ -87,9 +93,12 @@ async def hear(audio: str, against: str = '') -> list:
     """Listen to any audio or video file on this computer: notes, tempo, key, chords, loudness per second, warnings, and a piano-roll picture. `against` is an optional .notes.json written by play, to check note by note."""
     f = Path(audio).expanduser()
     if not f.is_file(): raise ToolError(f'没有这个文件 / no such file: {f}')
+    w = await warming()
+    if w: return w
     r, png = await anyio.to_thread.run_sync(lambda: _hear(f, str(Path(against).expanduser()) if against else None)); return [r, Image(path=png)]
 def _warm():                                         # 演奏和听音的大包头一回加载很慢，服务先应声，这里在后台热着
     try: from . import ear, score
     except (Exception, SystemExit): pass
-def run(): threading.Thread(target=_warm, daemon=True).start(); mcp.run()
+WARM = threading.Thread(target=_warm, daemon=True)
+def run(): WARM.start(); mcp.run()
 if __name__ == '__main__': run()
