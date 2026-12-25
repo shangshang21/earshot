@@ -79,9 +79,18 @@ async def download(ids: list[str], approved_mb: float = 0) -> str:
     if not job['done']: return f"还在下，已经 {time.time() - job['start']:.0f} 秒，约 {mb:.0f} MB。过一会儿用同样的参数再问一次。\nStill downloading. Call again with the same arguments."
     JOBS.pop(key, None); return '\n'.join(job['log'])
 async def warming():                                 # 加载没完就先回一句，别让聊天软件干等到超时；也免得两个线程抢着加载同一批包
+    if WARM.ident is None:
+        WARM.start()
     t = time.time()
     while WARM.is_alive() and time.time() - t < WAIT: await anyio.sleep(.2)
-    return ['还在加载演奏和听音要用的包，刚装好时会慢。用同样的参数再叫一次。\nStill loading libraries (slow right after install). Call again with the same arguments.'] if WARM.is_alive() else None
+    if WARM.is_alive():
+        import traceback
+        frame = sys._current_frames().get(WARM.ident)
+        if frame:
+            stack = traceback.extract_stack(frame)
+            print('earshot warmup timeout:', ' -> '.join(
+                f'{Path(row.filename).name}:{row.lineno} {row.name}' for row in stack[-10:]), file=sys.stderr)
+        return ['还在加载演奏和听音要用的包，刚装好时会慢。用同样的参数再叫一次。\nStill loading libraries (slow right after install). Call again with the same arguments.']
 @contextmanager
 def _output(name, suffixes):
     """同名调用先独占整组文件名，成功后才把临时文件移到输出目录。"""
@@ -160,5 +169,9 @@ def _warm():                                         # 演奏和听音的大包�
     try: from . import ear, score
     except (Exception, SystemExit): pass
 WARM = threading.Thread(target=_warm, daemon=True)
-def run(): WARM.start(); mcp.run()
+def run():
+    # Windows 上等 stdio 启动完成，第一次真正需要音频库时再预热。
+    if sys.platform != 'win32':
+        WARM.start()
+    mcp.run()
 if __name__ == '__main__': run()
