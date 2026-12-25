@@ -11,7 +11,7 @@ mcp = Server('earshot', instructions='''You can write notes but you cannot hear 
 Loop: scene (a recipe) -> find_instruments / instrument (true ranges, silent keys, pitfalls) -> download -> play -> read the report it returns -> fix and play again.
 Stop when melody heard >= 90 %, melody in front on a phone >= 80 % and there is no warning, then ask the person to listen: the numbers say the notes are audible, not that the music is good.
 Give the person the file path. Instruments under CC BY need their `credit` line in the finished work.
-Balance: one lead at a time (`role: lead` for wind, brass, bowed; `role: melody` for plucked and struck). Relative to the lead: chords -4 to -7 dB, bass -12, brushes -13 to -15. Leave space, vary velocity 0.35-0.85.''')
+Balance: one lead at a time (`role: lead` for wind, brass, bowed; `role: melody` for plucked and struck). Relative to the lead: chords -4 to -7 dB, bass -12, brushes -13 to -15. Leave space, vary velocity 0.35-0.85. Unpitched percussion is not counted by the ear: do not turn it up because of the report.''')
 def tool(f):                                         # 出了错要把原因说给模型听；底下的代码想退出，也不能把整个服务带走
     @functools.wraps(f)
     async def g(*a, **k):

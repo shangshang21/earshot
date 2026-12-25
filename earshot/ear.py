@@ -78,7 +78,7 @@ def report(R, chords_per_line=8):
     C = R['chords']; o += ['和弦（秒:和弦，每格一小节）'] + ['  ' + '  '.join(f'{t:.1f}:{c}' for t, c in C[i:i + chords_per_line]) for i in range(0, len(C), chords_per_line)]
     o.append('每秒响度 ' + ' '.join(map(str, R['loudness_per_second'][:120]))); b = R['band_db']; o.append(f"低音 {b['low']}　中音 {b['mid']}　高音 {b['high']} 分贝（按人耳）　最响处 {R['peak_db']}")
     if R['quiet_seconds']: o.append('安静的地方（秒）' + ' '.join(map(str, R['quiet_seconds'][:40])))
-    if 'heard' in R: o += [f'  {k}：写了 {n} 个，听见 {h} 个（{100 * h // max(1, n)}%）' for k, (h, n) in R['heard'].items()]
+    if 'heard' in R: o += [f'  {k[:-1]}：写了 {n} 个。敲打没有固定音高，听写认不出来，别为这个加音量 / unpitched, not counted' if k.endswith('*') else f'  {k}：写了 {n} 个，听见 {h} 个（{100 * h // max(1, n)}%）' for k, (h, n) in R['heard'].items()]
     if 'melody_on_phone' in R: h, n = R['melody_on_phone']; o.append(f'手机喇叭里，{n} 个旋律音有 {h} 个站在最前面' + ('；听不清的 ' + ' '.join(f'{t}秒{p}' for t, p in R['lost_notes'][:12]) if R['lost_notes'] else ''))
     return '\n'.join(o + ['⚠️ ' + w for w in R['warnings']])
 def draw(out, D, H, L, S, hit):

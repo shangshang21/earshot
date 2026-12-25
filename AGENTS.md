@@ -14,6 +14,7 @@ No shell? The same steps are available as MCP tools: `earshot mcp` (setup in the
 ## Rules that save you a round
 - One lead at a time, `"role": "lead"` for wind, brass and bowed tunes (scoops, slurs, late vibrato, per-note levelling). Plucked and struck tunes: `"role": "melody"`.
 - Levels in dB relative to the lead: chords −4 to −7, bass −12, brushes −13 to −15.
+- Drums and shakers have no pitch, so the ear cannot count them. The report marks them; do not turn them up because of it.
 - Leave space. If every beat has something on it, delete a third.
 - Low notes always look quieter in the numbers than they sound to people wearing headphones. Trust the warning.
 - Vary velocity (0.35 to 0.85). Never repeat a phrase identically.
