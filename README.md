@@ -51,10 +51,10 @@ earshot hear rain.wav --against rain.notes.json --png rain.png
 
 要先装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 [git](https://git-scm.com)。
 
-1. 在终端里先跑一次，把依赖下好，免得软件第一次启动等太久
+1. 在终端里先跑一次，把依赖下好、热好，免得软件第一次用等太久。看到“好了”就行
 
 ```bash
-uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot list 雨
+uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot mcp --check
 ```
 
 2. Claude 桌面版：设置 → 开发者 → 编辑配置，加上这一段，重启软件
@@ -85,7 +85,7 @@ claude mcp add earshot -- uvx --from "earshot[mcp] @ git+https://github.com/shan
 | `play` | 弹，弹完自动听一遍，回来一份报告和一张图 |
 | `hear` | 听电脑里任何一段音频或视频 |
 
-刚装好第一次弹要多等一会儿，后面就快了。弹出来的文件在“音乐”文件夹的 `earshot` 里，想换地方就设 `EARSHOT_OUT`。
+弹出来的文件在“音乐”文件夹的 `earshot` 里，想换地方就设 `EARSHOT_OUT`。
 
 ## 网页上的颜色是什么意思
 
