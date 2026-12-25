@@ -32,7 +32,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-      - run: python -m pip install --only-binary=:all: ".[mcp]" "${{ matrix.mcp }}"
+      - run: >-
+          python -m pip install --only-binary=:all: ".[mcp]" "${{ matrix.mcp }}"
       - run: python -m pip check
       - run: earshot mcp --check
         working-directory: ${{ runner.temp }}
