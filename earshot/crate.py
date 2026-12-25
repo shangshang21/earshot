@@ -22,7 +22,7 @@ def path(id):
     return str(f)
 def _git(args, cwd=None, tries=6):
     for i in range(tries):
-        r = subprocess.run(['git', '-c', 'http.version=HTTP/1.1', '-c', 'http.lowSpeedLimit=1000', '-c', 'http.lowSpeedTime=30', *args], cwd=cwd, capture_output=True, text=True)
+        r = subprocess.run(['git', '-c', 'http.version=HTTP/1.1', '-c', 'http.lowSpeedLimit=1000', '-c', 'http.lowSpeedTime=30', *args], cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True)
         if r.returncode == 0: return
         time.sleep(2 * i)
     raise RuntimeError(r.stderr.strip()[-400:])

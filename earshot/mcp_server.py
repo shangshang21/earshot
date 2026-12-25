@@ -1,0 +1,95 @@
+"""给没有命令行的聊天窗口用：把乐器架子、演奏器、耳朵接成 MCP。只包一层，干活的还是原来那几个文件。
+MCP front door for chat apps without a shell. A thin wrapper: all the work is done by the same modules as the CLI."""
+import functools, inspect, json, os, re, shutil, subprocess, sys, threading, time
+from pathlib import Path
+import anyio
+try: from mcp.server.mcpserver import Image, MCPServer as Server; from mcp.server.mcpserver.exceptions import ToolError            # mcp 2.x
+except ImportError: from mcp.server.fastmcp import FastMCP as Server, Image; from mcp.server.fastmcp.exceptions import ToolError    # mcp 1.x
+from . import crate
+OUT = Path(os.environ.get('EARSHOT_OUT', '~/Music/earshot')).expanduser(); WAIT = 40; JOBS = {}
+mcp = Server('earshot', instructions='''You can write notes but you cannot hear them. Real recorded instruments and a way to check the result.
+Loop: scene (a recipe) -> find_instruments / instrument (true ranges, silent keys, pitfalls) -> download -> play -> read the report it returns -> fix and play again.
+Stop when melody heard >= 90 %, melody in front on a phone >= 80 % and there is no warning, then ask the person to listen: the numbers say the notes are audible, not that the music is good.
+Give the person the file path. Instruments under CC BY need their `credit` line in the finished work.
+Balance: one lead at a time (`role: lead` for wind, brass, bowed; `role: melody` for plucked and struck). Relative to the lead: chords -4 to -7 dB, bass -12, brushes -13 to -15. Leave space, vary velocity 0.35-0.85.''')
+def tool(f):                                         # 出了错要把原因说给模型听；底下的代码想退出，也不能把整个服务带走
+    @functools.wraps(f)
+    async def g(*a, **k):
+        try: return await f(*a, **k) if inspect.iscoroutinefunction(f) else f(*a, **k)
+        except ToolError: raise
+        except (Exception, SystemExit) as e: raise ToolError(f'{type(e).__name__}: {e}') from e
+    return mcp.tool()(g)
+def have(id):
+    try: return bool(crate.path(id))
+    except FileNotFoundError: return False
+def need(ids):                                       # 同一个仓库、同样的文件夹只算一次
+    S = {i: crate.shelf()[i] for i in ids if not have(i)}; return {(s['repo'], tuple(s['folders'])): s.get('mb', 0) for s in S.values()}, list(S)
+def check(ids):
+    bad = [i for i in ids if i not in crate.shelf()]
+    if bad: raise ToolError(f"没有这件乐器 / unknown instrument: {', '.join(bad)}. Use find_instruments.")
+@tool
+def find_instruments(text: str = '', family: str = '') -> str:
+    """Search the shelf by scene, name or family (e.g. "rain", "雨", "sax"). Empty text lists everything. One instrument per line: id, name, range (MIDI), download size, installed or not, what it is good for."""
+    L = crate.find(text, family or None)
+    if not L: return 'Nothing matches. Families: ' + ', '.join(sorted({s['family'] for s in crate.shelf().values()}))
+    return '\n'.join(f"{s['id']} | {s['zh']} {s['en']} | {s['family']} | {'-'.join(map(str, s['range'])) if s.get('range') else '?'} | {s.get('mb', '?')} MB{', installed' if have(s['id']) else ''} | {s['scene']} / {s['scene_en']}" for s in L)
+@tool
+def scene(text: str = '') -> str:
+    """Get a ready recipe for a mood or place ("rainy night", "雨"): who leads, who supports, tempo, where to leave space. Empty text returns all recipes."""
+    return json.dumps(crate.scene(text), ensure_ascii=False) if crate.scene(text) else 'No recipe for that. Try find_instruments, or an empty text to see all recipes.'
+@tool
+def instrument(id: str) -> str:
+    """Everything known about one instrument: true range, silent keys, tuning, drum key map, pitfalls, licence and the credit line to use."""
+    check([id]); return json.dumps({**crate.shelf()[id], 'installed': have(id)}, ensure_ascii=False)
+def _pull(ids, job):
+    try: crate.get(*ids, log=lambda m: job['log'].append(str(m)))
+    except (Exception, SystemExit) as e: job['error'] = str(e)
+    job['done'] = True
+@tool
+async def download(ids: list[str], approved_mb: float = 0) -> str:
+    """Download instruments from their original authors. Sizes run from 2 MB to 1.7 GB, so nothing is fetched until approved_mb covers the total: call once without it to get the total, tell the person, and pass the number after they agree. Long downloads keep running in the background; call again with the same arguments to check."""
+    check(ids); N, L = need(ids); mb = -(-sum(N.values()) // 1); key = ','.join(sorted(ids)); job = JOBS.get(key)
+    if not L: JOBS.pop(key, None); return '都装好了 / all installed: ' + ', '.join(ids)
+    if not job or job.get('error'):
+        if approved_mb < mb: return f"还没下载。要先问过人：{', '.join(L)} 一共约 {mb:.0f} MB，存到 {crate.HOME}。\nNot downloaded yet. Ask the person first: about {mb:.0f} MB into {crate.HOME}. Then call again with approved_mb={mb:.0f}."
+        if not shutil.which('git'): return '这台电脑没有 git，下载靠它 / git is required for downloads: https://git-scm.com'
+        job = JOBS[key] = dict(log=[], done=False, start=time.time()); threading.Thread(target=_pull, args=(L, job), daemon=True).start()
+    t = time.time()
+    while not job['done'] and time.time() - t < WAIT: await anyio.sleep(.5)
+    if job.get('error'): return f"没下成 / failed: {job['error']}\nCall again to retry."
+    if not job['done']: return f"还在下，已经 {time.time() - job['start']:.0f} 秒，约 {mb:.0f} MB。过一会儿用同样的参数再问一次。\nStill downloading. Call again with the same arguments."
+    JOBS.pop(key, None); return '\n'.join(job['log'])
+def _hear(audio, against=None, stem=None):
+    from . import ear
+    png = str((stem or OUT / Path(audio).stem).with_suffix('.png')); Path(png).parent.mkdir(parents=True, exist_ok=True); return ear.report(ear.listen(str(audio), against, png)), png
+def _open(f):
+    if sys.platform == 'win32': os.startfile(f)
+    else: subprocess.Popen(['open' if sys.platform == 'darwin' else 'xdg-open', str(f)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+@tool
+async def play(score: dict, name: str = 'piece', open_player: bool = False) -> list:
+    """Render a score with real instruments, then listen to the result. Returns the file path, a listening report and a piano-roll picture (grey = heard, green ring = your note was heard, red ring = it was lost).
+    Score: {"bpm": 76, "swing": 0.5, "room": 1.5, "parts": {"tune": {"instrument": "sax-alto", "role": "lead", "db": 0, "pan": 0, "reverb": 0.3, "notes": [[0, "B4", 1.5, 0.7], [1.5, "D5", 0.5, 0.6]]}, "keys": {"instrument": "rhodes", "db": -6, "pedal": [[0, 4]], "notes": [[0, ["G3", "B3", "D4"], 4, 0.45]]}}}
+    Each note is [beat, pitch, length in beats, velocity 0-1]; pitch is what should sound ("F#4" or MIDI 66), a list of pitches is a chord. role "lead" adds scoops, slurs and late vibrato (wind, brass, bowed); "melody" for plucked and struck tunes. db is loudness by ear relative to the lead. Optional per part: tone (low-pass Hz), roll, scoop, vibrato, cc.
+    open_player opens the result in the person's default player; use it only if they want to hear it now."""
+    ids = list(dict.fromkeys(p['instrument'] for p in score['parts'].values())); check(ids); N, L = need(ids)
+    if L: return [f"还缺乐器 / not installed: {', '.join(L)} (about {sum(N.values()):.0f} MB). Ask the person, then use download."]
+    f = OUT / (re.sub(r'[\\/:*?"<>|.\s]+', '-', name).strip('-')[:80] or 'piece'); k = 1; g = f
+    while g.with_suffix('.wav').exists(): k += 1; g = f.with_name(f'{f.name}-{k}')
+    g = g.with_suffix('.wav'); OUT.mkdir(parents=True, exist_ok=True)
+    def work():
+        from .score import perform
+        perform(score, str(g), log=lambda *_: None); g.with_suffix('.json').write_text(json.dumps(score, ensure_ascii=False), encoding='utf-8'); return _hear(g, str(g.with_suffix('.notes.json')), g)
+    r, png = await anyio.to_thread.run_sync(work)
+    if open_player: _open(g)
+    credit = sorted({crate.shelf()[i]['credit'] for i in ids if 'BY' in crate.shelf()[i]['license']}); return [f"{g}\n\n{r}" + (f"\n\n要署名 / credit: {'; '.join(credit)}" if credit else ''), Image(path=png)]
+@tool
+async def hear(audio: str, against: str = '') -> list:
+    """Listen to any audio or video file on this computer: notes, tempo, key, chords, loudness per second, warnings, and a piano-roll picture. `against` is an optional .notes.json written by play, to check note by note."""
+    f = Path(audio).expanduser()
+    if not f.is_file(): raise ToolError(f'没有这个文件 / no such file: {f}')
+    r, png = await anyio.to_thread.run_sync(lambda: _hear(f, str(Path(against).expanduser()) if against else None)); return [r, Image(path=png)]
+def _warm():                                         # 演奏和听音的大包头一回加载很慢，服务先应声，这里在后台热着
+    try: from . import ear, score
+    except (Exception, SystemExit): pass
+def run(): threading.Thread(target=_warm, daemon=True).start(); mcp.run()
+if __name__ == '__main__': run()

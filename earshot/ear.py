@@ -13,7 +13,7 @@ def ffmpeg():
     try: import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
     except ImportError: raise SystemExit('要一个 ffmpeg：pip install imageio-ffmpeg，或者装系统的 / need ffmpeg')
 def load(f):
-    r = subprocess.run([ffmpeg(), '-v', 'error', '-i', str(f), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True)
+    r = subprocess.run([ffmpeg(), '-v', 'error', '-i', str(f), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], stdin=subprocess.DEVNULL, capture_output=True)
     if r.returncode: raise SystemExit(r.stderr.decode()[-300:])
     return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(float)
 def notes(x, midi=None):

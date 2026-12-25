@@ -45,6 +45,48 @@ earshot hear rain.wav --against rain.notes.json --png rain.png
 
 `examples/` 里有五份能直接弹的谱子：下班遇雨、水乡、晾衣绳、月见湖的夜、村口的馆子。
 
+## 在聊天软件里用（MCP）
+
+会自己敲命令的模型用不着这一节，上面三步就够。只有聊天窗口的，接上 MCP，就能直接说“给我来一段下雨天的电钢琴”：它自己挑乐器、写谱、弹，再自己听一遍有没有丢音。
+
+要先装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 [git](https://git-scm.com)。
+
+1. 在终端里先跑一次，把依赖下好，免得软件第一次启动等太久
+
+```bash
+uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot list 雨
+```
+
+2. Claude 桌面版：设置 → 开发者 → 编辑配置，加上这一段，重启软件
+
+```json
+{
+  "mcpServers": {
+    "earshot": {
+      "command": "uvx",
+      "args": ["--from", "earshot[mcp] @ git+https://github.com/shangshang21/earshot", "earshot", "mcp"]
+    }
+  }
+}
+```
+
+Claude Code 一行就行：
+
+```bash
+claude mcp add earshot -- uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot mcp
+```
+
+软件说找不到 `uvx`，就把 `command` 换成完整路径，用 `which uvx` 查。
+
+| 工具 | 干什么 |
+|---|---|
+| `find_instruments` `scene` `instrument` | 找乐器、要配方、看一件乐器的脾气 |
+| `download` | 下载。先报多大，人同意了才下 |
+| `play` | 弹，弹完自动听一遍，回来一份报告和一张图 |
+| `hear` | 听电脑里任何一段音频或视频 |
+
+刚装好第一次弹要多等一会儿，后面就快了。弹出来的文件在“音乐”文件夹的 `earshot` 里，想换地方就设 `EARSHOT_OUT`。
+
 ## 网页上的颜色是什么意思
 
 每件乐器一个颜色，不是随便挑的：

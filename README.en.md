@@ -38,6 +38,37 @@ Python 3.10 or newer. `--get` downloads missing instruments from their original 
 
 Grey bars are what it heard. Circles are what the score says: green was heard, red was not.
 
+## In a chat app (MCP)
+
+Models with a shell do not need this. For chat windows without one, this adds six tools: `find_instruments`, `scene`, `instrument`, `download`, `play`, `hear`. `play` listens to its own result and returns a report and a picture. `download` states the size and fetches nothing until you agree.
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and [git](https://git-scm.com). Run this once first so the app does not time out while dependencies download:
+
+```bash
+uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot list rain
+```
+
+Claude Desktop: Settings → Developer → Edit Config, add this and restart.
+
+```json
+{
+  "mcpServers": {
+    "earshot": {
+      "command": "uvx",
+      "args": ["--from", "earshot[mcp] @ git+https://github.com/shangshang21/earshot", "earshot", "mcp"]
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add earshot -- uvx --from "earshot[mcp] @ git+https://github.com/shangshang21/earshot" earshot mcp
+```
+
+The very first `play` is slow while libraries load. If the app cannot find `uvx`, use its full path (`which uvx`). Files land in `~/Music/earshot`; set `EARSHOT_OUT` to change that.
+
 ## Scenes
 
 `earshot scene rain` prints a full recipe: who leads, who supports, how fast, where to leave space.

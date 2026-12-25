@@ -8,6 +8,7 @@ def main():
     a = sp.add_parser('get', help='下载乐器：earshot get rhodes sax-alto'); a.add_argument('ids', nargs='+')
     a = sp.add_parser('play', help='弹一份 JSON 谱子'); a.add_argument('score'); a.add_argument('-o', default='out.wav'); a.add_argument('--get', action='store_true', help='缺的乐器自动下载')
     a = sp.add_parser('hear', help='听一段音频或视频，拆成音、和弦、速度、响度'); a.add_argument('audio'); a.add_argument('--against', metavar='谱子.json'); a.add_argument('--png'); a.add_argument('--midi'); a.add_argument('--json', action='store_true'); a.add_argument('--stems', metavar='文件夹')
+    sp.add_parser('mcp', help='给聊天软件用的 MCP 服务，由软件自己启动 / MCP server over stdio')
     A = ap.parse_args(); from .crate import find, get, scene, shelf
     if A.c == 'list':
         L = find(A.text, A.family)
@@ -18,6 +19,10 @@ def main():
         if A.json: print(json.dumps(C, ensure_ascii=False)); return
         for c in C: print(f"{c['zh']} / {c['en']}　每分钟 {c['bpm'][0]}–{c['bpm'][1]} 拍\n  乐器：{'，'.join(shelf()[i]['zh'] + ' ' + i for i in c['cast'])}\n  {c['how']}\n  {c['how_en']}")
         if not C: print('没有现成的配方，试试 earshot list ' + A.text)
+    elif A.c == 'mcp':
+        try: from .mcp_server import run
+        except ImportError as e: raise SystemExit(f'还差一个包 / missing: pip install "mcp>=1.10"　（{e}）')
+        run()
     elif A.c == 'info': print(json.dumps(shelf()[A.id], ensure_ascii=False, indent=1))
     elif A.c == 'get': get(*A.ids)
     elif A.c == 'play':

@@ -9,6 +9,8 @@ You can write notes but you cannot hear them. This repo gives you real recorded 
 4. `earshot hear out.wav --against out.notes.json --png roll.png`: read the report, look at the picture.
 5. Fix and repeat until: melody heard ≥ 90 %, melody in front on a phone ≥ 80 %, no warning. Then ask a human to listen. The numbers say the notes are audible, not that the music is good.
 
+No shell? The same steps are available as MCP tools: `earshot mcp` (setup in the README).
+
 ## Rules that save you a round
 - One lead at a time, `"role": "lead"` for wind, brass and bowed tunes (scoops, slurs, late vibrato, per-note levelling). Plucked and struck tunes: `"role": "melody"`.
 - Levels in dB relative to the lead: chords −4 to −7, bass −12, brushes −13 to −15.
