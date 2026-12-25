@@ -43,3 +43,7 @@ One JSON file. Time in beats, pitch as heard (`"F#4"` or MIDI 66), velocity 0–
 Save the example as `score.json`, run `earshot check score.json` offline, then `earshot play score.json --get -o out.wav`. Beats start at 0 and durations must be positive. Parts may be empty as long as the score contains a note. An error at `parts.tune.notes[2][1]` points to the pitch of the third note in `tune`.
 
 `--part` 后面写声部名，如 `--part tune`。独奏保留整谱时间轴，`--get` 只下载该声部的乐器。Use `--part tune` to solo a named part on the original timeline. With `--get`, only its instrument is downloaded.
+
+`--diagnose` 用同一次演奏的声部复听混音漏音，和 `--part` 二选一。输出的 WAV 和音符表都要用新名字。加 `--json` 后，`diagnosis` 每行的 `index` 对应音符表下标（从 0 开始），`part` 是原声部名，`label` 是混音报告的分组。状态 `solo_only` 表示仅独奏检出，`uncertain` 表示两边均未确认。无固定音高的打击乐跳过复听。
+
+Use `--diagnose` to check mix misses against parts from the same performance. Choose either `--part` or `--diagnose` and a fresh name for the WAV and note list. With `--json`, each `diagnosis` row gives a zero-based note list `index`, original `part` and mix group `label`. The status is `solo_only` for a solo detection or `uncertain` when neither check confirmed the note. Unpitched percussion is skipped.

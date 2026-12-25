@@ -47,7 +47,15 @@ earshot hear rain.wav --against rain.notes.json --png rain.png
 
 带 `--against` 核对时，`heard` 包含立体声差分复听检出的音，`stereo_hits` 按声部列出这些音的数量。只在差分里检出的音，用单声道播放仍可能听不清。`notes` 和 MIDI 保留单声道听写结果。
 
-报告列出漏音的时间、音高和声部。`missed_notes` 里标为 `weak` 的音有弱起音和频谱峰，也可能是泛音，仍算漏音。用 `earshot play examples/rain-after-work.json --part tune -o tune.wav` 独奏旋律，按原时间轴和混音对照。独奏会重新归一化响度，混音里的可听性看原报告。
+报告列出漏音的时间、音高和声部。`missed_notes` 里标为 `weak` 的音有弱起音和频谱峰，也可能是泛音，仍算漏音。
+
+想知道一个音在哪儿丢了，选个新文件名，加 `--diagnose` 重新演奏。MCP 的 `play` 传 `diagnose: true`。
+
+```bash
+earshot play examples/rain-after-work.json --diagnose -o review.wav
+```
+
+这次演奏会临时保存混响前的声部，混音听完后只复听有漏音的声部。仅独奏检出时，试着降低重叠声部再听混音。两边都没确认时，先检查音高和起音。若出现同音重叠，试着错开两轨。独奏结果单列，混音评分照旧。加 `--json` 可查看完整的 `mix` 和 `diagnosis`。想单独保存旋律，用 `--part tune`。
 
 MCP 的 `play` 把原谱 BPM 和音频估速分开显示。拍子不够明确时，`tempo` 返回 `null`，和弦按约两秒一格显示。
 

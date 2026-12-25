@@ -17,7 +17,8 @@ def tag(name, p):
     return k + '*' if s.get('family') == 'drums' and p['instrument'] != 'timpani' and k not in ('melody', 'lead') else k
 
 
-def perform(score, out=None, log=print, *, download=False, part=None):
+def perform(score, out=None, log=print, *, download=False, part=None, capture=None):
+    """capture 可选，接收声部名、实际音符和混响前的声部音频。"""
     s, ids, beat, time_at, seconds = _prepare(score)
     parts = s['parts']
     if part is not None:
@@ -37,6 +38,7 @@ def perform(score, out=None, log=print, *, download=False, part=None):
     for name, p in parts.items():
         if not p['notes']:
             continue
+        start = len(bd.score)
         bd.add(name, p['instrument'], cc=[(int(a), b) for a, b in p.get('cc', {}).items()])
         notes = [(time_at(n[0]), n[1], n[2] * beat, n[3] if len(n) > 3 else .7) for n in p['notes']]
         for a, b in p.get('pedal', []):
@@ -61,6 +63,8 @@ def perform(score, out=None, log=print, *, download=False, part=None):
             x = dark(x, p['tone'])
         a = p.get('pan', 0.)
         x = level(x, p.get('db', 0)) * np.array([1 - max(0, a), 1 + min(0, a)])
+        if capture is not None:
+            capture(name, bd.score[start:], x[:int((seconds + .8) * SR)])
         mix = mix + x
         wet = wet + x * p.get('reverb', .2)
         log(f'  {name}：{len(notes)} 个音')

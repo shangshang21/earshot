@@ -34,7 +34,10 @@ def main():
     a = sp.add_parser('get', help='下载乐器：earshot get rhodes sax-alto'); a.add_argument('ids', nargs='+')
     a = sp.add_parser('check', help='离线验谱，列出需要的乐器 / validate a score offline'); a.add_argument('score')
     a = sp.add_parser('play', help='弹一份 JSON 谱子'); a.add_argument('score'); a.add_argument('-o', default='out.wav'); a.add_argument('--get', action='store_true', help='缺的乐器自动下载')
-    a.add_argument('--part', help='按声部名独奏，保留原时间轴 / solo a named part on the original timeline')
+    mode = a.add_mutually_exclusive_group()
+    mode.add_argument('--part', help='按声部名独奏，保留原时间轴 / solo a named part on the original timeline')
+    mode.add_argument('--diagnose', action='store_true', help='复听混音漏音的声部 / compare missed notes against solo parts')
+    a.add_argument('--json', action='store_true', help='与 --diagnose 一起输出 JSON / JSON report with --diagnose')
     a = sp.add_parser('hear', help='听一段音频或视频，拆成音、和弦、速度、响度'); a.add_argument('audio'); a.add_argument('--against', metavar='谱子.json'); a.add_argument('--png'); a.add_argument('--midi'); a.add_argument('--json', action='store_true'); a.add_argument('--stems', metavar='文件夹')
     a = sp.add_parser('mcp', help='给聊天软件用的 MCP 服务，由软件自己启动 / MCP server over stdio'); a.add_argument('--check', action='store_true', help='只检查：把要用的包都加载一遍就退出 / load everything once and exit')
     A = ap.parse_args()
@@ -74,6 +77,17 @@ def _run_command(A):
         ids = validate(A.score)
         print('谱子通过 / score OK: ' + (', '.join(ids) or 'SFZ'))
     elif A.c == 'play':
+        if A.json and not A.diagnose:
+            raise ValueError('--json requires --diagnose')
+        if A.diagnose:
+            from . import diagnosis, ear
+            mix, rows = diagnosis.play(A.score, A.o, download=A.get,
+                                       log=lambda message: print(message, file=sys.stderr))
+            if A.json:
+                print(json.dumps({'mix': mix, 'diagnosis': rows}, ensure_ascii=False))
+            else:
+                print(A.o, ear.report(mix), diagnosis.report(rows), sep='\n')
+            return
         from .score import perform
         perform(A.score, A.o, download=A.get, part=A.part)
         print(A.o)

@@ -73,6 +73,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                         ('instrument', {'id': 'absent'}, 'absent'),
                         ('play', {'score': {**score, 'bpm': 0}}, 'bpm'),
                         ('play', {'score': {**score, 'seconds': 900}}, 'seconds'),
+                        ('play', {'score': score, 'diagnose': 'invalid'}, 'diagnose'),
                         ('hear', {'audio': str(Path(folder) / 'missing.wav')}, 'missing.wav'),
                     ]
                     for name, args, detail in errors:
@@ -84,7 +85,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     info = await client.call_tool('instrument', {'id': 'kalimba'})
                     self.assertIn('kalimba', info.content[0].text)
                     if not installed('kalimba'):
-                        result = await client.call_tool('play', {'name': 'test', 'score': score})
+                        result = await client.call_tool('play', {'name': 'test', 'score': score, 'diagnose': True})
                         self.assertTrue(result.model_dump(by_alias=True).get('isError'))
                         self.assertIn('kalimba', result.content[0].text)
                         clip = Path(__file__).resolve().parents[1] / 'docs' / 'clips' / 'kalimba.mp3'
@@ -108,3 +109,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(result.content[1].type, 'image')
                     self.assertEqual(png.read_bytes(), image)
                     self.assertTrue((Path(folder) / 'test-2.png').is_file())
+                    reviewed = await client.call_tool('play', {'name': 'test', 'score': score, 'diagnose': True})
+                    self.assertFalse(reviewed.model_dump(by_alias=True).get('isError'), str(reviewed.content[0])[:200])
+                    self.assertIn('声部复听', reviewed.content[0].text)
+                    self.assertEqual(reviewed.content[1].type, 'image')
+                    self.assertTrue((Path(folder) / 'test-3.wav').is_file())
+                    self.assertEqual(png.read_bytes(), image)

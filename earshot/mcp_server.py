@@ -126,10 +126,11 @@ def _open(f):
     if sys.platform == 'win32': os.startfile(f)
     else: subprocess.Popen(['open' if sys.platform == 'darwin' else 'xdg-open', str(f)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 @tool
-async def play(score: dict, name: str = 'piece', open_player: bool = False) -> list:
+async def play(score: dict, name: str = 'piece', open_player: bool = False, diagnose: bool = False) -> list:
     """Render a score with real instruments, then listen to the result. Returns the file path, a listening report and a piano-roll picture (grey = heard, green ring = your note was heard, red ring = it was lost).
     Score: {"bpm": 76, "swing": 0.5, "room": 1.5, "parts": {"tune": {"instrument": "sax-alto", "role": "lead", "db": 0, "pan": 0, "reverb": 0.3, "notes": [[0, "B4", 1.5, 0.7], [1.5, "D5", 0.5, 0.6]]}, "keys": {"instrument": "rhodes", "db": -6, "pedal": [[0, 4]], "notes": [[0, ["G3", "B3", "D4"], 4, 0.45]]}}}
     Each note is [beat, pitch, length in beats, velocity 0-1]; pitch is what should sound ("F#4" or MIDI 66), a list of pitches is a chord. role "lead" adds scoops, slurs and late vibrato (wind, brass, bowed); "melody" for plucked and struck tunes. db is loudness by ear relative to the lead. Optional per part: tone (low-pass Hz), roll, scoop, vibrato, cc.
+    Set diagnose=true to compare missed notes against their isolated parts from the same render. Solo evidence never adds to the mix score. This uses temporary disk space and extra listening time.
     open_player opens the result in the person's default player; use it only if they want to hear it now."""
     ids = validate(score, allow_sfz=False, max_seconds=MAX_SECONDS)
     N, L = need(ids)
@@ -141,9 +142,15 @@ async def play(score: dict, name: str = 'piece', open_player: bool = False) -> l
         from .score import perform
         with _output(name, ('.notes.json', '.json', '.png', '.wav')) as stem:
             wav = stem.with_suffix('.wav')
-            perform(score, wav, log=lambda *_: None)
+            if diagnose:
+                from . import diagnosis, ear
+                mix, rows = diagnosis.play(score, wav, png=stem.with_suffix('.png'))
+                report = f'原谱 / score: {score["bpm"]} BPM（下方为音频实测 / audio estimate below）\n'
+                report += ear.report(mix) + '\n\n' + diagnosis.report(rows)
+            else:
+                perform(score, wav, log=lambda *_: None)
+                report = _hear(wav, stem.with_suffix('.notes.json'), stem.with_suffix('.png'), score['bpm'])
             stem.with_suffix('.json').write_text(json.dumps(score, ensure_ascii=False), encoding='utf-8')
-            report = _hear(wav, stem.with_suffix('.notes.json'), stem.with_suffix('.png'), score['bpm'])
         g = OUT / wav.name
         if open_player:
             _open(g)
