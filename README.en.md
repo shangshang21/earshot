@@ -44,9 +44,9 @@ earshot hear rain.wav --against rain.notes.json --png rain.png
 
 Grey bars show the mono transcription. Circles mark pitched notes in the score. Green means detected and red means missed.
 
-With `--against`, the `heard` totals include matches from the stereo difference (`stereo_hits`) and weak-note checks (`weak_hits`). Stereo-only matches may be hard to hear in mono. The `notes` list and MIDI retain the mono transcription.
+With `--against`, the `heard` totals include notes detected in the stereo difference. The `stereo_hits` field counts these matches by part. Stereo-only matches may be hard to hear in mono. The `notes` list and MIDI retain the mono transcription.
 
-The report lists missed notes by time, pitch and part. Use `earshot play examples/rain-after-work.json --part tune -o tune.wav` to solo the melody on the original timeline. A solo gets its own loudness adjustment. Use the original report to judge audibility in the mix.
+The report lists missed notes by time, pitch and part. A `weak` entry in `missed_notes` has a faint onset and a spectral peak that could come from an overtone. It still counts as a miss. Use `earshot play examples/rain-after-work.json --part tune -o tune.wav` to solo the melody on the original timeline. A solo gets its own loudness adjustment. Use the original report to judge audibility in the mix.
 
 MCP `play` shows the score BPM separately from the audio estimate. When the pulse is unclear, `tempo` is `null` and chords are grouped in roughly two-second intervals.
 
