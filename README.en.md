@@ -44,7 +44,9 @@ earshot hear rain.wav --against rain.notes.json --png rain.png
 
 Grey bars show the mono transcription. Circles mark pitched notes in the score. Green means detected and red means missed.
 
-With `--against`, the `heard` totals include notes detected in the stereo difference. The `stereo_hits` field counts these matches by part. Stereo-only matches may be hard to hear in mono. The `notes` list and MIDI retain the mono transcription.
+The mono transcription merges fragments of the same pitch less than 0.1 seconds apart when evidence for a second onset is weak. The `notes` list and MIDI both use this transcription.
+
+With `--against`, `heard` also includes matches from two additional checks. `stereo_hits` counts notes detected in the stereo difference by part. These may be hard to hear in mono. `filtered_hits` counts notes found after high-pass filtering, by part. Each match must agree with the fundamental frequency and onset in the original mix.
 
 The report lists missed notes by time, pitch and part. A `weak` entry in `missed_notes` has a faint onset and a spectral peak that could come from an overtone. It still counts as a miss.
 

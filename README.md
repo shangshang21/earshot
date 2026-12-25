@@ -45,7 +45,9 @@ earshot hear rain.wav --against rain.notes.json --png rain.png
 
 灰条是左右声道合并后听写出的音。圈是谱子上有固定音高的音，绿的检出了，红的没检出。
 
-带 `--against` 核对时，`heard` 包含立体声差分复听检出的音，`stereo_hits` 按声部列出这些音的数量。只在差分里检出的音，用单声道播放仍可能听不清。`notes` 和 MIDI 保留单声道听写结果。
+单声道听写会合并间隔不足 0.1 秒、第二次起音证据较弱的同音片段。`notes` 和 MIDI 都用这份结果。
+
+带 `--against` 核对时，`heard` 还计入两次复听补检的音。`stereo_hits` 按声部统计立体声差分检出的音，单声道播放时可能仍听不清。`filtered_hits` 统计高通复听补检的音，须与原混音的基频和起音吻合。
 
 报告列出漏音的时间、音高和声部。`missed_notes` 里标为 `weak` 的音有弱起音和频谱峰，也可能是泛音，仍算漏音。
 
