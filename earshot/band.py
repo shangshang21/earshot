@@ -1,6 +1,7 @@
 """乐手：把写下来的音弹出来。音高一律写真实音高，哪件乐器标高了标低了，这里自动换算。
 The player. Pitches are always sounding pitch; octave quirks of each sample set are handled here."""
 import re, wave
+from pathlib import Path
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import butter, fftconvolve, sosfilt
@@ -13,12 +14,12 @@ def pitch(p):
     m = re.match(r'([A-Ga-g])([#b]?)(-?\d)$', p); return _N[m[1].upper()] + (m[2] == '#') - (m[2] == 'b') + 12 * (int(m[3]) + 1)
 def _bend(f, deep=3):
     """从 .sfz（和它引用的文件）里读弯音范围，没写就是 200 音分。"""
-    try: t = open(f, encoding='utf-8', errors='replace').read()
+    try: t = Path(f).read_text(encoding='utf-8', errors='replace')
     except OSError: return 200
     m = re.search(r'bend_?up=(\d+)', t)
     if m: return int(m[1]) or 200
     for i in re.findall(r'#include\s+"([^"]+)"', t) if deep else []:
-        r = _bend(str(__import__('pathlib').Path(f).parent / i), deep - 1)
+        r = _bend(str(Path(f).parent / i), deep - 1)
         if r != 200: return r
     return 200
 class Band:

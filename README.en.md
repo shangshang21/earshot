@@ -36,7 +36,11 @@ Python 3.10 or newer. `--get` downloads missing instruments from their original 
 
 ![What the ear hears](docs/roll.png)
 
-Grey bars are what it heard. Circles are what the score says: green was heard, red was not.
+Grey bars show the mono transcription. Circles mark pitched notes in the score. Green means detected and red means missed.
+
+With `--against`, Earshot checks missed notes again using the difference between the stereo channels. The `heard` totals include these extra matches. The `stereo_hits` field breaks them out by part. They may still be hard to hear in mono. The second pass leaves `notes`, MIDI and the phone estimate unchanged.
+
+MCP `play` shows the score BPM separately from the audio estimate. When the pulse is unclear, `tempo` is `null` and chords are grouped in roughly two-second intervals.
 
 ## In a chat app (MCP)
 

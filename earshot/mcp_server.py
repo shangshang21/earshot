@@ -63,9 +63,14 @@ async def warming():                                 # 加载没完就先回一�
     t = time.time()
     while WARM.is_alive() and time.time() - t < WAIT: await anyio.sleep(.2)
     return ['还在加载演奏和听音要用的包，刚装好时会慢。用同样的参数再叫一次。\nStill loading libraries (slow right after install). Call again with the same arguments.'] if WARM.is_alive() else None
-def _hear(audio, against=None, stem=None):
+def _hear(audio, against=None, stem=None, score_bpm=None):
     from . import ear
-    png = str((stem or OUT / Path(audio).stem).with_suffix('.png')); Path(png).parent.mkdir(parents=True, exist_ok=True); return ear.report(ear.listen(str(audio), against, png)), png
+    png = str(stem.with_suffix('.png') if stem else OUT / (Path(audio).stem + '.png'))
+    Path(png).parent.mkdir(parents=True, exist_ok=True)
+    report = ear.report(ear.listen(str(audio), against, png))
+    if score_bpm is not None:
+        report = f'原谱 / score: {score_bpm} BPM（下方为音频实测 / audio estimate below）\n' + report
+    return report, png
 def _open(f):
     if sys.platform == 'win32': os.startfile(f)
     else: subprocess.Popen(['open' if sys.platform == 'darwin' else 'xdg-open', str(f)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -84,7 +89,7 @@ async def play(score: dict, name: str = 'piece', open_player: bool = False) -> l
     g = g.with_suffix('.wav'); OUT.mkdir(parents=True, exist_ok=True)
     def work():
         from .score import perform
-        perform(score, str(g), log=lambda *_: None); g.with_suffix('.json').write_text(json.dumps(score, ensure_ascii=False), encoding='utf-8'); return _hear(g, str(g.with_suffix('.notes.json')), g)
+        perform(score, str(g), log=lambda *_: None); g.with_suffix('.json').write_text(json.dumps(score, ensure_ascii=False), encoding='utf-8'); return _hear(g, str(g.with_suffix('.notes.json')), g, score['bpm'])
     r, png = await anyio.to_thread.run_sync(work)
     if open_player: _open(g)
     credit = sorted({crate.shelf()[i]['credit'] for i in ids if 'BY' in crate.shelf()[i]['license']}); return [f"{g}\n\n{r}" + (f"\n\n要署名 / credit: {'; '.join(credit)}" if credit else ''), Image(path=png)]
