@@ -79,8 +79,6 @@ async def download(ids: list[str], approved_mb: float = 0) -> str:
     if not job['done']: return f"还在下，已经 {time.time() - job['start']:.0f} 秒，约 {mb:.0f} MB。过一会儿用同样的参数再问一次。\nStill downloading. Call again with the same arguments."
     JOBS.pop(key, None); return '\n'.join(job['log'])
 async def warming():                                 # 加载没完就先回一句，别让聊天软件干等到超时；也免得两个线程抢着加载同一批包
-    if WARM.ident is None:
-        WARM.start()
     t = time.time()
     while WARM.is_alive() and time.time() - t < WAIT: await anyio.sleep(.2)
     if WARM.is_alive():
@@ -170,8 +168,9 @@ def _warm():                                         # 演奏和听音的大包�
     except (Exception, SystemExit): pass
 WARM = threading.Thread(target=_warm, daemon=True)
 def run():
-    # Windows 上等 stdio 启动完成，第一次真正需要音频库时再预热。
-    if sys.platform != 'win32':
-        WARM.start()
+    # Windows 的 NumPy 原生扩展在后台线程导入时可能卡住，先在主线程加载。
+    if sys.platform == 'win32':
+        import numpy
+    WARM.start()
     mcp.run()
 if __name__ == '__main__': run()
