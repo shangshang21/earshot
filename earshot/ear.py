@@ -1,7 +1,7 @@
 """耳朵：把一段音乐拆成看得懂的东西——每个音、速度、调、每小节的和弦、哪里响哪里静，再画成一张图。
 有谱子的话逐个音对：写下去的，别人到底听不听得见。
 The ear: turn audio into notes, tempo, key, chords, dynamics and a piano-roll image; check it against a score if you have one."""
-import json, os, shutil, subprocess
+import json, math, os, shutil, subprocess
 from pathlib import Path
 import numpy as np
 from scipy.signal import butter, correlate, resample_poly, sosfilt
@@ -14,16 +14,18 @@ def ffmpeg():
     except ImportError: raise SystemExit('要一个 ffmpeg：pip install imageio-ffmpeg，或者装系统的 / need ffmpeg')
 def load(f):
     r = subprocess.run([ffmpeg(), '-v', 'error', '-i', str(f), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], stdin=subprocess.DEVNULL, capture_output=True)
-    if r.returncode: raise SystemExit(r.stderr.decode()[-300:])
+    if r.returncode: raise ValueError(r.stderr.decode(errors='replace')[-300:])
     if not r.stdout:
         raise ValueError('音频为空 / empty audio')
     return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(float)
-def notes(x, midi=None):
+def notes(x, midi=None, *, with_frames=False):
     """听成一个个音 [(起, 止, 音高, 轻重)]。模型是 Spotify 的 Basic Pitch（Apache-2.0）。"""
     from .transcribe import midi as save, transcribe
-    y = x.mean(1); H = transcribe(y / max(1e-6, np.abs(y).max()), SR)
-    if midi: save(H, midi)
-    return H
+    y = x.mean(1)
+    result = transcribe(y / max(1e-6, np.abs(y).max()), SR, with_frames=with_frames)
+    if midi:
+        save(result[0] if with_frames else result, midi)
+    return result
 MAJ = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88]); MIN = np.array([6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17])
 QUAL = {'': (0, 4, 7), 'm': (0, 3, 7), '7': (0, 4, 7, 10), 'maj7': (0, 4, 7, 11), 'm7': (0, 3, 7, 10), 'sus4': (0, 5, 7), 'dim': (0, 3, 6), 'm7b5': (0, 3, 6, 10)}
 def key(H):
@@ -88,6 +90,13 @@ def beats(x):
     score[np.maximum(strength(1), strength(1.5)) < .10] = 0
     score[strength(.5) > .80] *= .7
     best = score.argmax()
+    # 快速鼓点或附点旋律容易把两拍一次的低音重音当成一拍。
+    # 只有两倍速也有清晰脉冲、且低音在两拍和四拍均比一拍稳定时才选它。
+    if tempos[best] < 100:
+        twice = np.argmin(np.abs(tempos - 2 * tempos[best]))
+        accent = min(low2[twice], low4[twice]) - strength(1, bass_ac)[twice]
+        if support[twice] > .45 and score[twice] + 1.4 * accent > score[best]:
+            best = twice
     period = lag[best]
     # 动态规划找每一拍。速度用整段估计值，避免把拍间距量化到 10 毫秒。
     pulse = onset + .5 * low
@@ -162,7 +171,42 @@ def _check_score(x, heard, score):
     return hits, extra
 
 
-def _compare(R, x, H, S):
+def _diagnose(x, score, hit, evidence):
+    """按局部波形说明该去哪里复听。混音里无法直接断定哪个声部遮住了另一个。"""
+    from .transcribe import verify_weak
+    missed = []
+    peak = np.abs(x).max()
+    for found, (t, p, duration, part) in zip(hit, score):
+        if found or part.endswith('*'):
+            continue
+        if t >= len(x) / SR:
+            reason = 'outside_audio'
+        else:
+            start = int(t * SR)
+            end = min(len(x), start + int(min(.3, max(.1, duration)) * SR))
+            if np.abs(x[start:end]).max() <= max(1e-5, peak * .001):
+                reason = 'quiet'
+            elif evidence is not None and verify_weak(evidence, t, p, duration):
+                reason = 'weak'
+            elif any(q == p and other != part and a <= t < a + d
+                     for a, q, d, other in score if not other.endswith('*')):
+                reason = 'unison'
+            else:
+                reason = 'unclear'
+        missed.append(dict(time=t, pitch=p, note=name(p), part=part, reason=reason))
+    return missed
+
+
+_ADVICE = {
+    'outside_audio': '核对音频长度、谱面起点和导出范围',
+    'quiet': '这一段接近静音，检查该轨是否静音或提前淡出',
+    'weak': '有弱起音和频谱峰，可能是泛音。独奏该轨核对，也试听有无这一音的两个版本',
+    'unison': '谱上有同音重叠，分别独奏两轨核对起音',
+    'unclear': '先独奏该轨核对音高和起音，再与混音对照',
+}
+
+
+def _compare(R, x, H, S, evidence=None):
     hit, extra = _check_score(x, H, S)
     R['stereo_hits'] = extra
     R['heard'] = {}
@@ -170,6 +214,7 @@ def _compare(R, x, H, S):
         counts = R['heard'].setdefault(part, [0, 0])
         counts[0] += found
         counts[1] += 1
+    R['missed_notes'] = _diagnose(x, S, hit, evidence)
 
     ph = sosfilt(butter(2, 300, 'high', fs=SR, output='sos'), x.mean(1))
     n = 1 << 16
@@ -197,9 +242,34 @@ def _compare(R, x, H, S):
     return hit
 
 
+def _reference(score):
+    if score is None or (isinstance(score, str) and not score):
+        return []
+    if isinstance(score, (str, Path)):
+        score = json.loads(Path(score).read_text(encoding='utf-8'))
+    if not isinstance(score, list):
+        raise ValueError('核对谱应为音符数组 / expected an array of notes')
+    for index, row in enumerate(score):
+        if isinstance(row, (list, tuple)) and len(row) == 4:
+            t, p, duration, part = row
+            if (type(t) in (int, float) and 0 <= t < math.inf
+                    and type(p) is int and 0 <= p <= 127
+                    and type(duration) in (int, float) and 0 <= duration < math.inf
+                    and isinstance(part, str) and part.strip()):
+                continue
+        raise ValueError(f'核对谱第 {index + 1} 个音无效 / invalid note {index + 1}: '
+                         '[seconds, MIDI pitch, duration, part]')
+    return score
+
+
 def listen(f, score=None, png=None, midi=None, meter=4):
     """全部听一遍，回来一个字典。score 是 [[秒, 音高, 秒长, 声部], …]，主旋律的声部叫 melody。"""
-    x = load(f); mono = x.mean(1); D = len(x) / SR; H = notes(x, midi); t, b, steady = beats(x); w = aweight(mono); hop = SR // 4; B = lambda *a: sosfilt(butter(4, *a, fs=SR, output='sos'), w)
+    S = _reference(score)
+    x = load(f)
+    mono = x.mean(1)
+    D = len(x) / SR
+    H, evidence = notes(x, midi, with_frames=True) if S else (notes(x, midi), None)
+    t, b, steady = beats(x); w = aweight(mono); hop = SR // 4; B = lambda *a: sosfilt(butter(4, *a, fs=SR, output='sos'), w)
     L = dict(low=db(B(200, 'low'), hop), mid=db(B([200, 2000], 'band'), hop), high=db(B(2000, 'high'), hop)); grid = list(b[::meter]) if steady else list(np.arange(0, D, 2.)); grid = [g for g in grid if g < D - .3] + [D]
     if grid[0] > .6: grid = [0.] + grid
     e = db(w, SR); sil = [i for i in range(len(e)) if e[i] < np.median(e) - 14]; W = lambda c: sum(v * min(q - a, 1.) for a, q, p, v in H if c(p))
@@ -211,10 +281,7 @@ def listen(f, score=None, png=None, midi=None, meter=4):
         R['warnings'].append('左右声道合并后几乎无声 / stereo cancels in mono')
     elif gap < 4 or (gap < 8 and W(lambda p: p < 52) > 1.5 * W(lambda p: p >= 64)): R['warnings'].append('低音盖过了上面，听的人只会记得那个低音 / bass masks everything above it')
     if R['peak_db'] > -.1: R['warnings'].append('削顶 / clipping')
-    S = score or []
-    if not isinstance(S, list):
-        S = json.loads(Path(S).read_text(encoding='utf-8'))
-    hit = _compare(R, x, H, S) if score else []
+    hit = _compare(R, x, H, S, evidence) if S else []
     if png:
         draw(png, D, H, L, S, hit)
     return R
@@ -228,6 +295,17 @@ def report(R, chords_per_line=8):
     if 'heard' in R: o += [f'  {k[:-1]}：写了 {n} 个。敲打没有固定音高，听写认不出来，别为这个加音量 / unpitched, not counted' if k.endswith('*') else f'  {k}：写了 {n} 个，听见 {h} 个（{100 * h // max(1, n)}%）' for k, (h, n) in R['heard'].items()]
     if R.get('stereo_hits'):
         o.append('  其中仅立体声差分复听检出 / stereo only: ' + '，'.join(f'{k} {v}' for k, v in R['stereo_hits'].items()))
+    missed = R.get('missed_notes', [])
+    if missed:
+        o.append(f'未检出 {len(missed)} 个音 / missed notes')
+        for reason, advice in _ADVICE.items():
+            rows = [m for m in missed if m['reason'] == reason]
+            if not rows:
+                continue
+            details = '，'.join(f"{m['time']:g}秒 {m['note']} {m['part']}" for m in rows[:8])
+            if len(rows) > 8:
+                details += f' 等 {len(rows)} 个'
+            o.append(f'  {details}。{advice}')
     if 'melody_on_phone' in R: h, n = R['melody_on_phone']; o.append(f'手机喇叭里，{n} 个旋律音有 {h} 个站在最前面' + ('；听不清的 ' + ' '.join(f'{t}秒{p}' for t, p in R['lost_notes'][:12]) if R['lost_notes'] else ''))
     return '\n'.join(o + ['⚠️ ' + w for w in R['warnings']])
 def draw(out, D, H, L, S, hit):

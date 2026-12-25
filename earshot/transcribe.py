@@ -24,7 +24,7 @@ def _run(y):
     n = (len(y) * FRAMES + STEP - 1) // STEP
     return [np.concatenate(A[k])[:, OVER // 2:-(OVER // 2)].reshape(-1, 88)[:n].astype(float)
             for k in ('note', 'onset')]
-def transcribe(y, sr, onset=.45, frame=.28, shortest=.07, tol=11):
+def transcribe(y, sr, onset=.45, frame=.28, shortest=.07, tol=11, *, with_frames=False):
     """回来 [(起, 止, 音高, 轻重 0–1)]，按时间排好。"""
     y = np.asarray(y, float); g = np.gcd(int(sr), RATE); y = resample_poly(y, RATE // g, int(sr) // g)
     duration = len(y) / RATE
@@ -36,6 +36,9 @@ def transcribe(y, sr, onset=.45, frame=.28, shortest=.07, tol=11):
     quiet = peaks <= peaks.max() * .001
     F[quiet] = 0
     O[quiet] = 0
+    # 有谱核对可复用同一次推理，保留模型原始起音，避免被下方的差分增强替代。
+    if with_frames:
+        evidence = y, F, O
     d = np.min([np.concatenate([np.zeros((k, 88)), F])[k:] - np.concatenate([np.zeros((k, 88)), F])[:-k] for k in (1, 2)], axis=0).clip(0); d[:2] = 0; O = np.maximum(O, O.max() * d / max(d.max(), 1e-9))   # 忽然变响的地方也算起音
     P = np.zeros_like(O); q = argrelmax(O, axis=0); P[q] = O[q]; R = F.copy(); ev = []
     def wipe(a, b, f): R[a:b, max(0, f - 1):f + 2] = 0
@@ -61,8 +64,54 @@ def transcribe(y, sr, onset=.45, frame=.28, shortest=.07, tol=11):
         a = i + 1 + k
         if b - a > least: ev.append((a, b, f, F[a:b, f].mean()))
     seconds = STEP / (FRAMES * RATE)
-    return sorted((float(a * seconds), min(duration, float(b * seconds)), int(f) + LOW, float(v))
-                  for a, b, f, v in ev if a * seconds < duration)
+    events = sorted((float(a * seconds), min(duration, float(b * seconds)), int(f) + LOW, float(v))
+                    for a, b, f, v in ev if a * seconds < duration)
+    return (events, evidence) if with_frames else events
+
+
+def verify_weak(evidence, t, pitch, duration):
+    """复核弱起音。必须同时有模型激活、局部频谱峰和独立的二次谐波。"""
+    y, frames, onsets = evidence
+    if not 36 <= pitch <= 96 or duration < .16:
+        return False
+    start = round(t * RATE * FRAMES / STEP)
+    column = pitch - LOW
+    values = frames[max(0, start - 2):start + 16, column]
+    if len(values) < 9 or values.mean() < .14:
+        return False
+    if onsets[max(0, start - 3):start + 13, column].max() < .3:
+        return False
+
+    # 约 200 ms 的两段重叠窗。邻近半音的泄漏或延音不能当作新起音。
+    width, size = 4608, 16384
+    at = round(t * RATE)
+    center = 440 * 2**((pitch - 69) / 12) * size / RATE
+
+    def spectrum(offset):
+        segment = y[offset:offset + width]
+        return np.abs(np.fft.rfft(segment * np.hanning(len(segment)), size))
+
+    def peak(spec, bin_at):
+        lo, hi = round(bin_at * .969), round(bin_at * 1.031)
+        k = lo + spec[lo:hi + 1].argmax()
+        if abs(k - bin_at) > .022 * bin_at:
+            return 0.
+        return spec[k]
+
+    first = spectrum(at)
+    fundamental = peak(first, center)
+    if fundamental < .045 * first.max() or fundamental < 1e-6:
+        return False
+    # 单独的强峰可能是低音泛音。再检查目标音自己的第二个分量。
+    if peak(first, 2 * center) < .8 * fundamental:
+        return False
+    if at >= width and fundamental < 1.4 * peak(spectrum(at - width), center):
+        return False
+    for spec in (first, spectrum(at + 1800)):
+        shoulder = max(spec[round(center * .94)], spec[round(center * 1.06)])
+        if peak(spec, center) <= 1.5 * shoulder:
+            return False
+    return True
 def midi(notes, path, bpm=120):
     """存成标准 MIDI 文件。"""
     tk = lambda t: int(round(t * bpm / 60 * 480)); E = sorted([(tk(a), 1, p, max(1, min(127, int(v * 127)))) for a, b, p, v in notes] + [(tk(b), 0, p, 0) for a, b, p, v in notes]); o = bytearray(b'\x00\xff\x51\x03' + int(6e7 / bpm).to_bytes(3, 'big')); last = 0

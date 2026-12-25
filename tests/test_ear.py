@@ -42,6 +42,42 @@ class TempoTests(unittest.TestCase):
 
 
 class ListeningTests(unittest.TestCase):
+    def test_bad_reference_rows(self):
+        for row in (None, [0, 64], [-1, 64, 1, 'keys'], [0, 128, 1, 'keys'],
+                    [0, 64.5, 1, 'keys'], [0, True, 1, 'keys'], [0, 64, float('nan'), 'keys'],
+                    [0, 64, -1, 'keys'], [0, 64, 1, '']):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, 'invalid note 1'):
+                ear.listen('unused.wav', [row])
+        with self.assertRaisesRegex(ValueError, 'array of notes'):
+            ear.listen('unused.wav', {})
+
+    def test_diagnosis_distinguishes_silence_and_out_of_range(self):
+        signal = np.zeros((SR, 2))
+        signal[:SR // 4] = .2
+        score = [[0, 64, .1, 'keys'], [.3, 65, .1, 'melody'],
+                 [.7, 66, .1, 'kit*'], [1.2, 67, .1, 'bass']]
+        report = {}
+        ear._compare(report, signal, [], score)
+        self.assertEqual(report['missed_notes'], [
+            dict(time=0, pitch=64, note='E4', part='keys', reason='unclear'),
+            dict(time=.3, pitch=65, note='F4', part='melody', reason='quiet'),
+            dict(time=1.2, pitch=67, note='G4', part='bass', reason='outside_audio'),
+        ])
+
+    def test_weak_recheck_requires_audio_and_activation(self):
+        from earshot.transcribe import LOW, RATE, verify_weak
+        samples = np.arange(RATE) / RATE
+        tone = np.sin(2 * np.pi * 440 * samples) + np.sin(2 * np.pi * 880 * samples)
+        tone[:RATE // 2] = 0
+        frames = np.zeros((86, 88))
+        onsets = frames.copy()
+        frames[41:60, 69 - LOW] = .2
+        onsets[43, 69 - LOW] = .5
+        self.assertTrue(verify_weak((tone, frames, onsets), .5, 69, .3))
+        self.assertFalse(verify_weak((tone, frames, onsets), .5, 70, .3))
+        self.assertFalse(verify_weak((tone, frames, onsets * 0), .5, 69, .3))
+        self.assertFalse(verify_weak((tone * 0, frames, onsets), .5, 69, .3))
+
     def test_last_note_after_long_silence(self):
         clip = Path(__file__).resolve().parents[1] / 'docs' / 'clips' / 'piano.mp3'
         x = ear.load(clip)
